@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LSG Admin — Backend</title>
+<style>
+:root {
+  --bg:    #0A0A0A;
+  --bg2:   #111111;
+  --bg3:   #1A1A1A;
+  --bg4:   #222222;
+  --ink:   #EFEFEF;
+  --ink2:  #AAAAAA;
+  --ink3:  #666666;
+  --acc:   #C4A96D;
+  --acc2:  #8B6914;
+  --red:   #E05252;
+  --green: #4CAF50;
+  --border: rgba(255,255,255,0.08);
+  --radius: 10px;
+  --font: -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+[data-theme="light"] {
+  --bg:    #F5F5F0;
+  --bg2:   #FFFFFF;
+  --bg3:   #EBEBEB;
+  --bg4:   #E0E0E0;
+  --ink:   #0A0A0A;
+  --ink2:  #444444;
+  --ink3:  #888888;
+  --border: rgba(0,0,0,0.1);
+}
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html,body { height:100%; font-family:var(--font); background:var(--bg); color:var(--ink); font-size:14px; }
+
+/* ── LAYOUT ── */
+.app { display:flex; height:100vh; overflow:hidden; }
+
+/* SIDEBAR */
+.sidebar {
+  width: 220px; flex-shrink: 0;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  overflow-y: auto;
+}
+.sidebar-logo {
+  padding: 24px 20px 16px;
+  font-size: 22px; font-weight: 800; letter-spacing: -1px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-logo span { color: var(--acc); }
+.sidebar-logo small { display:block; font-size:10px; font-weight:400; color:var(--ink3); margin-top:2px; letter-spacing:.5px; }
+.nav-section { padding: 12px 0; border-bottom: 1px solid var(--border); }
+.nav-label { padding: 0 20px 6px; font-size:10px; font-weight:600; color:var(--ink3); letter-spacing:.08em; text-transform:uppercase; }
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 20px; cursor: pointer;
+  color: var(--ink2); font-size:13px;
+  transition: background .15s, color .15s;
+  border: none; background: none; width: 100%; text-align: left;
+}
+.nav-item:hover { background: var(--bg3); color: var(--ink); }
+.nav-item.active { background: var(--bg3); color: var(--acc); font-weight:600; }
+.nav-item .ico { font-size:15px; width:18px; text-align:center; }
+
+/* MAIN */
+.main { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+
+/* TOPBAR */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px; height: 56px;
+  background: var(--bg2); border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.topbar-title { font-size:16px; font-weight:700; }
+.topbar-subtitle { font-size:12px; color:var(--ink3); margin-top:1px; }
+.topbar-actions { display:flex; gap:10px; align-items:center; }
+
+/* BUTTONS */
+.btn {
+  padding: 8px 16px; border-radius: 7px; font-size:13px; font-weight:600;
+  cursor: pointer; border: none; transition: opacity .15s;
+}
+.btn:hover { opacity: .85; }
+.btn-primary { background: var(--acc); color: #000; }
+.btn-ghost { background: var(--bg3); color: var(--ink); }
+.btn-danger { background: var(--red); color: #fff; font-size:12px; padding:5px 10px; }
+.btn-add { background: var(--bg3); color: var(--acc); font-size:12px; padding:6px 12px; border-radius:6px; cursor:pointer; border:1px dashed var(--acc2); width:100%; margin-top:10px; transition:.15s; }
+.btn-add:hover { background:var(--bg4); }
+.btn-sm { padding:5px 10px; font-size:12px; border-radius:6px; }
+
+/* CONTENT AREA */
+.content { flex:1; overflow-y:auto; padding:28px; }
+
+/* SECTION */
+.section { display:none; }
+.section.active { display:block; }
+.section-header { margin-bottom:20px; }
+.section-title { font-size:20px; font-weight:800; }
+.section-desc { font-size:12px; color:var(--ink3); margin-top:4px; }
+
+/* CARD */
+.card {
+  background: var(--bg2); border-radius: var(--radius);
+  border: 1px solid var(--border); margin-bottom:16px;
+  overflow: hidden;
+}
+.card-header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 16px; background:var(--bg3); border-bottom:1px solid var(--border);
+}
+.card-title { font-size:13px; font-weight:700; color:var(--ink2); }
+.card-body { padding:16px; }
+
+/* FORM FIELDS */
+.field { margin-bottom:14px; }
+.field:last-child { margin-bottom:0; }
+label { display:block; font-size:11px; font-weight:600; color:var(--ink3); margin-bottom:5px; text-transform:uppercase; letter-spacing:.05em; }
+input, textarea, select {
+  width:100%; padding:9px 12px; border-radius:7px;
+  border:1px solid var(--border); background:var(--bg3); color:var(--ink);
+  font-size:13px; font-family:var(--font);
+  transition: border-color .15s;
+  outline:none;
+}
+input:focus, textarea:focus, select:focus { border-color:var(--acc); }
+textarea { resize:vertical; min-height:70px; }
+.field-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.field-row-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+
+/* ARRAY ITEM */
+.array-item {
+  background:var(--bg3); border-radius:8px; padding:14px;
+  margin-bottom:10px; border:1px solid var(--border);
+  position:relative;
+}
+.array-item-header {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:12px;
+}
+.array-item-num { font-size:11px; font-weight:700; color:var(--ink3); }
+.drag-handle { color:var(--ink3); cursor:grab; margin-right:8px; font-size:16px; }
+
+/* TOGGLE */
+.toggle-wrap { display:flex; align-items:center; gap:10px; }
+.toggle {
+  position:relative; width:36px; height:20px; cursor:pointer;
+}
+.toggle input { opacity:0; width:0; height:0; }
+.toggle-slider {
+  position:absolute; inset:0; background:var(--bg4); border-radius:20px;
+  transition:.2s;
+}
+.toggle-slider::before {
+  content:''; position:absolute; width:14px; height:14px;
+  left:3px; top:3px; background:#fff; border-radius:50%; transition:.2s;
+}
+.toggle input:checked + .toggle-slider { background:var(--acc); }
+.toggle input:checked + .toggle-slider::before { transform:translateX(16px); }
+.toggle-label { font-size:13px; }
+
+/* SIZES TAG INPUT */
+.sizes-wrap { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.size-tag {
+  display:flex; align-items:center; gap:4px;
+  background:var(--bg4); border-radius:5px; padding:3px 8px; font-size:12px;
+}
+.size-tag button { background:none; border:none; color:var(--ink3); cursor:pointer; font-size:14px; line-height:1; }
+.size-tag button:hover { color:var(--red); }
+.size-input-row { display:flex; gap:8px; margin-top:6px; }
+.size-input-row input { flex:1; }
+
+/* TOAST */
+.toast {
+  position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(20px);
+  background:var(--acc); color:#000; padding:10px 20px; border-radius:8px;
+  font-size:13px; font-weight:700; opacity:0; transition:.3s; pointer-events:none; z-index:999;
+}
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* SAVE BAR */
+.save-bar {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 28px; height:54px; flex-shrink:0;
+  background:var(--bg2); border-top:1px solid var(--border);
+}
+.save-status { font-size:12px; color:var(--ink3); }
+.save-status.modified { color:var(--acc); }
+
+/* THEME BTN */
+#theme-btn { background:none; border:none; color:var(--ink2); cursor:pointer; font-size:18px; padding:4px 8px; }
+
+/* FILE ACTIONS */
+.file-actions { display:flex; gap:8px; }
+
+/* JSON PREVIEW */
+.json-preview {
+  background:var(--bg3); border-radius:8px; padding:16px;
+  font-family:monospace; font-size:11px; color:var(--ink2);
+  max-height:300px; overflow-y:auto; white-space:pre; border:1px solid var(--border);
+}
+
+/* LINK SECTION inside artist */
+.link-item { display:grid; grid-template-columns:1fr 2fr auto; gap:8px; align-items:center; margin-bottom:6px; }
+.disc-item { display:grid; grid-template-columns:60px 1fr 80px 1fr auto; gap:8px; align-items:center; margin-bottom:6px; }
+
+/* DASHBOARD */
+.stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:24px; }
+.stat-card { background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius); padding:20px; text-align:center; }
+.stat-n { font-size:28px; font-weight:900; color:var(--acc); }
+.stat-l { font-size:12px; color:var(--ink3); margin-top:2px; }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      L<span>S</span>G <small>ADMIN PANEL</small>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Overview</div>
+      <button class="nav-item active" onclick="showSection('dashboard')">
+        <span class="ico">🏠</span> Dashboard
+      </button>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Contenu</div>
+      <button class="nav-item" onclick="showSection('stats')">
+        <span class="ico">📊</span> Stats
+      </button>
+      <button class="nav-item" onclick="showSection('featured')">
+        <span class="ico">⭐</span> Featured
+      </button>
+      <button class="nav-item" onclick="showSection('news')">
+        <span class="ico">📰</span> Actus
+      </button>
+      <button class="nav-item" onclick="showSection('portfolio')">
+        <span class="ico">🖼</span> Portfolio
+      </button>
+      <button class="nav-item" onclick="showSection('events')">
+        <span class="ico">🎉</span> Events
+      </button>
+      <button class="nav-item" onclick="showSection('shop')">
+        <span class="ico">👕</span> Shop
+      </button>
+      <button class="nav-item" onclick="showSection('artists')">
+        <span class="ico">🎤</span> Artistes
+      </button>
+      <button class="nav-item" onclick="showSection('marquee')">
+        <span class="ico">📡</span> Marquee
+      </button>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Outils</div>
+      <button class="nav-item" onclick="showSection('export')">
+        <span class="ico">⬇</span> Export / Import
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div>
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+        <div class="topbar-subtitle" id="topbar-sub">Vue d'ensemble du contenu LSG</div>
+      </div>
+      <div class="topbar-actions">
+        <button id="theme-btn" onclick="toggleTheme()">☀</button>
+        <a class="btn btn-ghost btn-sm" href="http://localhost:8080/lsg_vitrine_mobile.html" target="_blank" style="text-decoration:none;">👁 Vitrine</a>
+        <button class="btn btn-ghost btn-sm" onclick="loadFromFile()">📂 Charger JSON</button>
+        <button class="btn btn-primary" onclick="saveAll()">💾 Sauvegarder</button>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <div class="section active" id="s-dashboard">
+        <div class="section-header">
+          <div class="section-title">Bonjour Pierre 👋</div>
+          <div class="section-desc">État actuel du contenu LSG — modifie une section dans la sidebar.</div>
+        </div>
+        <div class="stats-grid" id="dash-stats"></div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-header"><div class="card-title">Contenu par section</div></div>
+          <div id="dash-summary"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Fichier source actif</div></div>
+          <div class="card-body" id="dash-file" style="font-size:13px;color:var(--ink2);">Aucun fichier chargé. Clique "Charger JSON" ou les données par défaut sont utilisées.</div>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="section" id="s-stats">
+        <div class="section-header">
+          <div class="section-title">Stats</div>
+          <div class="section-desc">Les 4 chiffres affichés sous le titre Actus.</div>
+        </div>
+        <div id="stats-items"></div>
+        <button class="btn-add" onclick="addStat()">+ Ajouter une stat</button>
+      </div>
+
+      <!-- FEATURED -->
+      <div class="section" id="s-featured">
+        <div class="section-header">
+          <div class="section-title">Featured Release</div>
+          <div class="section-desc">La carte mise en avant dans la section Actus.</div>
+        </div>
+        <div class="card">
+          <div class="card-body">
+            <div class="field"><label>Texte cover (HTML autorisé)</label><textarea id="f-cover" rows="3"></textarea></div>
+            <div class="field-row">
+              <div class="field"><label>Badge</label><input id="f-badge" type="text"></div>
+              <div class="field"><label>Artiste</label><input id="f-artist" type="text"></div>
+            </div>
+            <div class="field"><label>Titre</label><input id="f-title" type="text"></div>
+            <div class="field"><label>URL Spotify</label><input id="f-spotify" type="url"></div>
+            <div class="field"><label>URL Linktree</label><input id="f-linktree" type="url"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEWS -->
+      <div class="section" id="s-news">
+        <div class="section-header">
+          <div class="section-title">Actus / News</div>
+          <div class="section-desc">Fil d'actualité — ordre d'affichage = ordre de la liste.</div>
+        </div>
+        <div id="news-items"></div>
+        <button class="btn-add" onclick="addNews()">+ Ajouter une actu</button>
+      </div>
+
+      <!-- PORTFOLIO -->
+      <div class="section" id="s-portfolio">
+        <div class="section-header">
+          <div class="section-title">Portfolio</div>
+          <div class="section-desc">Grille de créations (4 items max recommandé).</div>
+        </div>
+        <div id="portfolio-items"></div>
+        <button class="btn-add" onclick="addPortfolio()">+ Ajouter un item</button>
+      </div>
+
+      <!-- EVENTS -->
+      <div class="section" id="s-events">
+        <div class="section-header">
+          <div class="section-title">Events</div>
+          <div class="section-desc">Timeline des événements + countdown optionnel.</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Countdown Hero</div></div>
+          <div class="card-body">
+            <div class="field">
+              <label>Date cible (laisser vide = countdown désactivé)</label>
+              <input id="ev-targetDate" type="datetime-local" placeholder="2026-10-17T20:00">
+            </div>
+            <div style="font-size:11px;color:var(--ink3);margin-top:6px;">Format : AAAA-MM-JJTHH:MM — le countdown s'affiche automatiquement si une date est définie.</div>
+          </div>
+        </div>
+        <div class="section-header" style="margin-top:20px;">
+          <div class="section-title" style="font-size:16px;">Timeline</div>
+        </div>
+        <div id="events-items"></div>
+        <button class="btn-add" onclick="addEvent()">+ Ajouter un événement</button>
+      </div>
+
+      <!-- SHOP -->
+      <div class="section" id="s-shop">
+        <div class="section-header">
+          <div class="section-title">Shop — Produits</div>
+          <div class="section-desc">Active le shop pour afficher la grille, désactive pour afficher "Coming soon".</div>
+        </div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-body" style="display:flex;align-items:center;justify-content:space-between;">
+            <div>
+              <div style="font-weight:700;font-size:14px;">Grille produits visible</div>
+              <div style="font-size:12px;color:var(--ink3);margin-top:3px;">OFF = "Prochain drop à venir" · ON = grille affichée</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="shop-visible-toggle">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+        <div id="shop-items"></div>
+        <button class="btn-add" onclick="addProduct()">+ Ajouter un produit</button>
+      </div>
+
+      <!-- ARTISTS -->
+      <div class="section" id="s-artists">
+        <div class="section-header">
+          <div class="section-title">Artistes</div>
+          <div class="section-desc">Roster LSG — cards horizontales dans la vitrine.</div>
+        </div>
+        <div id="artists-items"></div>
+        <button class="btn-add" onclick="addArtist()">+ Ajouter un artiste</button>
+      </div>
+
+      <!-- MARQUEE -->
+      <div class="section" id="s-marquee">
+        <div class="section-header">
+          <div class="section-title">Marquee</div>
+          <div class="section-desc">Texte défilant du hero — artistes, releases, villes.</div>
+        </div>
+        <div id="marquee-items"></div>
+        <button class="btn-add" onclick="addMarquee()">+ Ajouter un item</button>
+      </div>
+
+      <!-- EXPORT -->
+      <div class="section" id="s-export">
+        <div class="section-header">
+          <div class="section-title">Export / Import</div>
+          <div class="section-desc">Charger un fichier JSON ou copier le contenu pour le coller dans la vitrine.</div>
+        </div>
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-header"><div class="card-title">Exporter lsg-data.json</div></div>
+          <div class="card-body" style="display:flex;gap:10px;">
+            <button class="btn btn-primary" onclick="downloadJSON()">⬇ Télécharger lsg-data.json</button>
+            <button class="btn btn-ghost" onclick="copyJSON()">📋 Copier le JSON</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Prévisualisation JSON</div></div>
+          <div class="card-body">
+            <div class="json-preview" id="json-preview">—</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+
+    <!-- SAVE BAR -->
+    <div class="save-bar">
+      <div class="save-status" id="save-status">Données par défaut chargées</div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-ghost btn-sm" onclick="revertChanges()">↩ Annuler</button>
+        <button class="btn btn-primary" onclick="saveAll()">💾 Sauvegarder</button>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ────────────────────────────────────────────
+   DATA
+──────────────────────────────────────────── */
+let DATA = null;
+let SAVED_DATA = null;
+let fileHandle = null;
+
+const DEFAULT_DATA = {
+  stats: [
+    { n: '4', label: 'Artistes' }, { n: '12+', label: 'Releases' },
+    { n: '1', label: 'Party' },    { n: '3',   label: 'Villes'   }
+  ],
+  featured: {
+    cover: 'NO RAIN<br>NO<br>RAINBOW', badge: '★ Featured',
+    title: 'No Rain No Rainbow', artist: 'DONPESOOOS × LSG',
+    spotifyUrl: 'https://open.spotify.com/album/7eMjwweE56fiuWEwhvWv4B',
+    linktreeUrl: 'https://linktr.ee/donpesooos'
+  },
+  news: [],
+  portfolio: [],
+  events: { hero: null, timeline: [] },
+  products: [],
+  artists: [],
+  marquee: []
+};
+
+/* ────────────────────────────────────────────
+   INIT
+──────────────────────────────────────────── */
+window.addEventListener('DOMContentLoaded', async () => {
+  // Try to load lsg-data.json from same directory
+  try {
+    const res = await fetch('lsg-data.json');
+    if (res.ok) {
+      DATA = await res.json();
+      SAVED_DATA = JSON.parse(JSON.stringify(DATA));
+      setStatus('lsg-data.json chargé automatiquement ✅');
+      document.getElementById('dash-file').textContent = 'lsg-data.json — chargé depuis le serveur local';
+    } else { throw new Error('not found'); }
+  } catch {
+    DATA = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    SAVED_DATA = JSON.parse(JSON.stringify(DATA));
+  }
+  renderAll();
+  renderDashboard();
+
+  // Theme
+  const stored = localStorage.getItem('lsg-admin-theme');
+  if (stored) { document.documentElement.dataset.theme = stored; }
+  updateThemeBtn();
+});
+
+/* ────────────────────────────────────────────
+   NAVIGATION
+──────────────────────────────────────────── */
+const SECTION_META = {
+  dashboard: { title: 'Dashboard', desc: 'Vue d\'ensemble du contenu LSG' },
+  stats:     { title: 'Stats',     desc: 'Les 4 chiffres affichés dans la section Actus' },
+  featured:  { title: 'Featured',  desc: 'La release mise en avant dans la section Actus' },
+  news:      { title: 'Actus',     desc: 'Fil d\'actualité — ordre = ordre d\'affichage' },
+  portfolio: { title: 'Portfolio', desc: 'Grille de créations' },
+  events:    { title: 'Events',    desc: 'Timeline et countdown optionnel' },
+  shop:      { title: 'Shop',      desc: 'Catalogue merch' },
+  artists:   { title: 'Artistes',  desc: 'Roster LSG' },
+  marquee:   { title: 'Marquee',   desc: 'Texte défilant du hero' },
+  export:    { title: 'Export',    desc: 'Télécharger ou copier le JSON' },
+};
+
+function showSection(id) {
+  collectAll();
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('s-' + id).classList.add('active');
+  const btn = document.querySelector(`.nav-item[onclick="showSection('${id}')"]`);
+  if (btn) btn.classList.add('active');
+  const m = SECTION_META[id] || {};
+  document.getElementById('topbar-title').textContent = m.title || id;
+  document.getElementById('topbar-sub').textContent   = m.desc  || '';
+  if (id === 'export') updateJSONPreview();
+  if (id === 'dashboard') renderDashboard();
+}
+
+/* ────────────────────────────────────────────
+   THEME
+──────────────────────────────────────────── */
+function toggleTheme() {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('lsg-admin-theme', next);
+  updateThemeBtn();
+}
+function updateThemeBtn() {
+  const t = document.documentElement.dataset.theme;
+  document.getElementById('theme-btn').textContent = t === 'dark' ? '☀' : '◐';
+}
+
+/* ────────────────────────────────────────────
+   TOAST
+──────────────────────────────────────────── */
+function toast(msg, dur = 2400) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), dur);
+}
+
+function setStatus(msg, modified = false) {
+  const el = document.getElementById('save-status');
+  el.textContent = msg;
+  el.className = 'save-status' + (modified ? ' modified' : '');
+}
+
+/* ────────────────────────────────────────────
+   COLLECT ALL FROM DOM
+──────────────────────────────────────────── */
+function collectAll() {
+  collectStats();
+  collectFeatured();
+  collectNews();
+  collectPortfolio();
+  collectEvents();
+  collectShop();
+  collectArtists();
+  collectMarquee();
+}
+
+/* ────────────────────────────────────────────
+   RENDER ALL TO DOM
+──────────────────────────────────────────── */
+function renderAll() {
+  renderStats();
+  renderFeatured();
+  renderNews();
+  renderPortfolio();
+  renderEvents();
+  renderShop();
+  renderArtists();
+  renderMarquee();
+}
+
+/* ────────────────────────────────────────────
+   DASHBOARD
+──────────────────────────────────────────── */
+function renderDashboard() {
+  // Stats vitrine (DATA.stats = les 4 chiffres éditables)
+  const stats = DATA.stats || [];
+  document.getElementById('dash-stats').innerHTML = stats.length
+    ? stats.map(s => `<div class="stat-card"><div class="stat-n">${esc(s.n)}</div><div class="stat-l">${esc(s.label)}</div></div>`).join('')
+    : '<div class="stat-card" style="grid-column:1/-1;color:var(--ink3)">Aucune stat définie — va dans Stats pour en ajouter.</div>';
+
+  // Résumé des sections
+  const sections = [
+    { icon:'📰', label:'Actus',     n: DATA.news?.length || 0 },
+    { icon:'🎤', label:'Artistes',  n: DATA.artists?.length || 0 },
+    { icon:'👕', label:'Produits',  n: DATA.products?.length || 0 },
+    { icon:'🎉', label:'Events',    n: DATA.events?.timeline?.length || 0 },
+    { icon:'🖼', label:'Portfolio', n: DATA.portfolio?.length || 0 },
+    { icon:'📡', label:'Marquee',   n: DATA.marquee?.length || 0 },
+  ];
+  const summaryEl = document.getElementById('dash-summary');
+  if (summaryEl) {
+    summaryEl.innerHTML = sections.map(s =>
+      `<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--border);">
+        <span>${s.icon} ${s.label}</span>
+        <span style="font-weight:700;color:var(--acc)">${s.n} item${s.n!==1?'s':''}</span>
+      </div>`
+    ).join('');
+  }
+}
+
+/* ────────────────────────────────────────────
+   STATS
+──────────────────────────────────────────── */
+function renderStats() {
+  const container = document.getElementById('stats-items');
+  container.innerHTML = (DATA.stats || []).map((s, i) => `
+    <div class="array-item" id="stat-${i}">
+      <div class="array-item-header">
+        <span class="array-item-num">Stat #${i+1}</span>
+        <button class="btn btn-danger" onclick="removeStat(${i})">Supprimer</button>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Valeur (ex: 12+)</label><input data-stat-n="${i}" value="${esc(s.n)}"></div>
+        <div class="field"><label>Label</label><input data-stat-l="${i}" value="${esc(s.label)}"></div>
+      </div>
+    </div>
+  `).join('');
+}
+function collectStats() {
+  DATA.stats = (DATA.stats || []).map((_, i) => ({
+    n:     document.querySelector(`[data-stat-n="${i}"]`)?.value || '',
+    label: document.querySelector(`[data-stat-l="${i}"]`)?.value || ''
+  })).filter((_,i) => document.querySelector(`[data-stat-n="${i}"]`));
+}
+function addStat() { collectStats(); DATA.stats.push({ n: '', label: '' }); renderStats(); }
+function removeStat(i) { if (!confirm('Supprimer cette stat ?')) return; collectStats(); DATA.stats.splice(i, 1); renderStats(); }
+
+/* ────────────────────────────────────────────
+   FEATURED
+──────────────────────────────────────────── */
+function renderFeatured() {
+  const f = DATA.featured || {};
+  setVal('f-cover',    f.cover || '');
+  setVal('f-badge',    f.badge || '');
+  setVal('f-title',    f.title || '');
+  setVal('f-artist',   f.artist || '');
+  setVal('f-spotify',  f.spotifyUrl || '');
+  setVal('f-linktree', f.linktreeUrl || '');
+}
+function collectFeatured() {
+  DATA.featured = {
+    cover:       getVal('f-cover'),
+    badge:       getVal('f-badge'),
+    title:       getVal('f-title'),
+    artist:      getVal('f-artist'),
+    spotifyUrl:  getVal('f-spotify'),
+    linktreeUrl: getVal('f-linktree'),
+  };
+}
+
+/* ────────────────────────────────────────────
+   NEWS
+──────────────────────────────────────────── */
+function renderNews() {
+  document.getElementById('news-items').innerHTML = (DATA.news || []).map((n, i) => `
+    <div class="array-item">
+      <div class="array-item-header">
+        <span class="array-item-num">Actu #${i+1} — ${esc(n.title||'')}</span>
+        <button class="btn btn-danger" onclick="removeNews(${i})">Supprimer</button>
+      </div>
+      <div class="field"><label>Date</label><input data-news-date="${i}" value="${esc(n.date)}"></div>
+      <div class="field"><label>Titre</label><input data-news-title="${i}" value="${esc(n.title)}"></div>
+      <div class="field"><label>Texte</label><textarea data-news-text="${i}" rows="3">${esc(n.text)}</textarea></div>
+    </div>
+  `).join('');
+}
+function collectNews() {
+  DATA.news = (DATA.news || []).map((_, i) => ({
+    date:  document.querySelector(`[data-news-date="${i}"]`)?.value || '',
+    title: document.querySelector(`[data-news-title="${i}"]`)?.value || '',
+    text:  document.querySelector(`[data-news-text="${i}"]`)?.value || '',
+  })).filter((_,i) => document.querySelector(`[data-news-date="${i}"]`));
+}
+function addNews() { collectNews(); DATA.news.unshift({ date: '', title: '', text: '' }); renderNews(); }
+function removeNews(i) { if (!confirm('Supprimer cette actu ?')) return; collectNews(); DATA.news.splice(i, 1); renderNews(); }
+
+/* ────────────────────────────────────────────
+   PORTFOLIO
+──────────────────────────────────────────── */
+function renderPortfolio() {
+  document.getElementById('portfolio-items').innerHTML = (DATA.portfolio || []).map((p, i) => `
+    <div class="array-item">
+      <div class="array-item-header">
+        <span class="array-item-num">Item #${i+1} — ${esc(p.label||'')}</span>
+        <button class="btn btn-danger" onclick="removePortfolio(${i})">Supprimer</button>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Label</label><input data-pf-label="${i}" value="${esc(p.label)}"></div>
+        <div class="field"><label>Sous-titre</label><input data-pf-sub="${i}" value="${esc(p.sub)}"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Placeholder (texte dans la card)</label><input data-pf-ph="${i}" value="${esc(p.placeholder)}"></div>
+        <div class="field"><label>Gradient CSS</label><input data-pf-bg="${i}" value="${esc(p.bg)}"></div>
+      </div>
+    </div>
+  `).join('');
+}
+function collectPortfolio() {
+  DATA.portfolio = (DATA.portfolio || []).map((p, i) => ({
+    label:       document.querySelector(`[data-pf-label="${i}"]`)?.value || '',
+    sub:         document.querySelector(`[data-pf-sub="${i}"]`)?.value   || '',
+    placeholder: document.querySelector(`[data-pf-ph="${i}"]`)?.value   || '',
+    bg:          document.querySelector(`[data-pf-bg="${i}"]`)?.value    || '',
+    ...(p.placeholderColor ? { placeholderColor: p.placeholderColor } : {}),
+  })).filter((_,i) => document.querySelector(`[data-pf-label="${i}"]`));
+}
+function addPortfolio() {
+  collectPortfolio();
+  DATA.portfolio.push({ label: '', sub: '', placeholder: '', bg: 'linear-gradient(135deg,#0A0A0A,#1C1C1A)' });
+  renderPortfolio();
+}
+function removePortfolio(i) { if (!confirm('Supprimer cet item portfolio ?')) return; collectPortfolio(); DATA.portfolio.splice(i, 1); renderPortfolio(); }
+
+/* ────────────────────────────────────────────
+   EVENTS
+──────────────────────────────────────────── */
+function renderEvents() {
+  const h = DATA.events?.hero;
+  document.getElementById('ev-targetDate').value = h?.targetDate
+    ? h.targetDate.replace('T', 'T').slice(0,16) : '';
+  document.getElementById('events-items').innerHTML = (DATA.events?.timeline || []).map((e, i) => `
+    <div class="array-item">
+      <div class="array-item-header">
+        <span class="array-item-num">Event #${i+1} — ${esc(e.title||'')}</span>
+        <button class="btn btn-danger" onclick="removeEvent(${i})">Supprimer</button>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Date / Période</label><input data-ev-date="${i}" value="${esc(e.date)}"></div>
+        <div class="field"><label>Titre</label><input data-ev-title="${i}" value="${esc(e.title)}"></div>
+      </div>
+      <div class="field"><label>Description</label><textarea data-ev-desc="${i}" rows="2">${esc(e.desc)}</textarea></div>
+      <div style="margin-top:10px;">
+        <label class="toggle-wrap">
+          <span class="toggle"><input type="checkbox" data-ev-active="${i}" ${e.active?'checked':''}><span class="toggle-slider"></span></span>
+          <span class="toggle-label">Événement actif (affiché en premier)</span>
+        </label>
+      </div>
+    </div>
+  `).join('');
+}
+function collectEvents() {
+  const td = document.getElementById('ev-targetDate')?.value;
+  DATA.events = {
+    hero: td ? { targetDate: td + ':00' } : null,
+    timeline: (DATA.events?.timeline || []).map((_, i) => ({
+      date:   document.querySelector(`[data-ev-date="${i}"]`)?.value   || '',
+      title:  document.querySelector(`[data-ev-title="${i}"]`)?.value  || '',
+      desc:   document.querySelector(`[data-ev-desc="${i}"]`)?.value   || '',
+      active: document.querySelector(`[data-ev-active="${i}"]`)?.checked || false,
+    })).filter((_,i) => document.querySelector(`[data-ev-date="${i}"]`))
+  };
+}
+function addEvent() {
+  collectEvents();
+  DATA.events.timeline.push({ date: '', title: '', desc: '', active: false });
+  renderEvents();
+}
+function removeEvent(i) { if (!confirm('Supprimer cet événement ?')) return; collectEvents(); DATA.events.timeline.splice(i, 1); renderEvents(); }
+
+/* ────────────────────────────────────────────
+   SHOP
+──────────────────────────────────────────── */
+function renderShop() {
+  const toggle = document.getElementById('shop-visible-toggle');
+  if (toggle) toggle.checked = DATA.shopVisible === true;
+  document.getElementById('shop-items').innerHTML = (DATA.products || []).map((p, i) => `
+    <div class="array-item">
+      <div class="array-item-header">
+        <span class="array-item-num">${esc(p.label||'Produit #'+(i+1))}</span>
+        <button class="btn btn-danger" onclick="removeProduct(${i})">Supprimer</button>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>ID (slug, ex: tee-lsg)</label><input data-pr-id="${i}" value="${esc(p.id)}"></div>
+        <div class="field"><label>Nom</label><input data-pr-label="${i}" value="${esc(p.label)}"></div>
+      </div>
+      <div class="field-row-3">
+        <div class="field"><label>Prix</label><input data-pr-price="${i}" value="${esc(p.price)}"></div>
+        <div class="field"><label>Prix barré</label><input data-pr-old="${i}" value="${esc(p.priceOld||'')}"></div>
+        <div class="field"><label>Badge</label><input data-pr-badge="${i}" value="${esc(p.badge||'')}"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Thumb (abréviation)</label><input data-pr-thumb="${i}" value="${esc(p.thumb||'')}"></div>
+        <div class="field"><label>Description</label><input data-pr-desc="${i}" value="${esc(p.desc||'')}"></div>
+      </div>
+      <div class="field">
+        <label>Tailles disponibles</label>
+        <div class="sizes-wrap" id="sizes-wrap-${i}">${renderSizeTags(p.sizes||[], i)}</div>
+        <div class="size-input-row">
+          <input id="size-input-${i}" placeholder="Ex: M, XL, Unique…" onkeydown="if(event.key==='Enter'){addSize(${i});event.preventDefault();}">
+          <button class="btn btn-ghost btn-sm" onclick="addSize(${i})">+ Ajouter</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+function renderSizeTags(sizes, pi) {
+  return sizes.map((s,si) =>
+    `<span class="size-tag">${esc(s)}<button onclick="removeSize(${pi},${si})">×</button></span>`
+  ).join('');
+}
+function addSize(pi) {
+  collectShop();
+  const inp = document.getElementById(`size-input-${pi}`);
+  const val = inp.value.trim();
+  if (!val) return;
+  DATA.products[pi].sizes = [...(DATA.products[pi].sizes||[]), val];
+  inp.value = '';
+  renderShop();
+}
+function removeSize(pi, si) { collectShop(); DATA.products[pi].sizes.splice(si,1); renderShop(); }
+function collectShop() {
+  DATA.shopVisible = document.getElementById('shop-visible-toggle')?.checked || false;
+  DATA.products = (DATA.products || []).map((p, i) => ({
+    id:       document.querySelector(`[data-pr-id="${i}"]`)?.value    || '',
+    label:    document.querySelector(`[data-pr-label="${i}"]`)?.value || '',
+    price:    document.querySelector(`[data-pr-price="${i}"]`)?.value || '',
+    priceOld: document.querySelector(`[data-pr-old="${i}"]`)?.value   || '',
+    badge:    document.querySelector(`[data-pr-badge="${i}"]`)?.value || '',
+    thumb:    document.querySelector(`[data-pr-thumb="${i}"]`)?.value || '',
+    desc:     document.querySelector(`[data-pr-desc="${i}"]`)?.value  || '',
+    sizes:    p.sizes || [],
+  })).filter((_,i) => document.querySelector(`[data-pr-id="${i}"]`));
+}
+function addProduct() {
+  collectShop();
+  DATA.products.push({ id:'', label:'', price:'', priceOld:'', badge:'', thumb:'', desc:'', sizes:[] });
+  renderShop();
+}
+function removeProduct(i) { if (!confirm('Supprimer ce produit ?')) return; collectShop(); DATA.products.splice(i,1); renderShop(); }
+
+/* ────────────────────────────────────────────
+   ARTISTS
+──────────────────────────────────────────── */
+function renderArtists() {
+  document.getElementById('artists-items').innerHTML = (DATA.artists || []).map((a, i) => `
+    <div class="array-item">
+      <div class="array-item-header">
+        <span class="array-item-num">${esc(a.name||'Artiste #'+(i+1))}</span>
+        <button class="btn btn-danger" onclick="removeArtist(${i})">Supprimer</button>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Abréviation (4 car. max)</label><input data-ar-abbr="${i}" value="${esc(a.abbr)}"></div>
+        <div class="field"><label>Nom</label><input data-ar-name="${i}" value="${esc(a.name)}"></div>
+      </div>
+      <div class="field"><label>Rôle</label><input data-ar-role="${i}" value="${esc(a.role)}"></div>
+      <div class="field"><label>Gradient fond</label><input data-ar-bg="${i}" value="${esc(a.bg||'')}"></div>
+      <div class="field">
+        <label>Liens</label>
+        <div id="ar-links-${i}">${(a.links||[]).map((l,li)=>`
+          <div class="link-item">
+            <input data-ar-ll-${i}-l="${li}" value="${esc(l.label)}" placeholder="Label (ex: 📷 IG)">
+            <input data-ar-ll-${i}-u="${li}" value="${esc(l.url)}" placeholder="URL">
+            <button class="btn btn-danger" onclick="removeArtistLink(${i},${li})">×</button>
+          </div>
+        `).join('')}</div>
+        <button class="btn-add" style="margin-top:6px;" onclick="addArtistLink(${i})">+ Lien</button>
+      </div>
+      <div class="field">
+        <label>Discographie</label>
+        <div id="ar-disc-${i}">${(a.discography||[]).map((d,di)=>`
+          <div class="disc-item">
+            <input data-ar-dy-${i}-y="${di}" value="${esc(d.year)}" placeholder="Année">
+            <input data-ar-dy-${i}-t="${di}" value="${esc(d.title)}" placeholder="Titre">
+            <input data-ar-dy-${i}-tp="${di}" value="${esc(d.type)}" placeholder="Type">
+            <input data-ar-dy-${i}-url="${di}" value="${esc(d.url||'')}" placeholder="URL Spotify">
+            <button class="btn btn-danger" onclick="removeDisc(${i},${di})">×</button>
+          </div>
+        `).join('')}</div>
+        <button class="btn-add" style="margin-top:6px;" onclick="addDisc(${i})">+ Release</button>
+      </div>
+    </div>
+  `).join('');
+}
+function collectArtists() {
+  DATA.artists = (DATA.artists || []).map((a, i) => ({
+    abbr: document.querySelector(`[data-ar-abbr="${i}"]`)?.value || '',
+    name: document.querySelector(`[data-ar-name="${i}"]`)?.value || '',
+    role: document.querySelector(`[data-ar-role="${i}"]`)?.value || '',
+    bg:   document.querySelector(`[data-ar-bg="${i}"]`)?.value   || '',
+    links: (a.links||[]).map((_,li) => ({
+      label: document.querySelector(`[data-ar-ll-${i}-l="${li}"]`)?.value || '',
+      url:   document.querySelector(`[data-ar-ll-${i}-u="${li}"]`)?.value || '',
+    })).filter((_,li) => document.querySelector(`[data-ar-ll-${i}-l="${li}"]`)),
+    discography: (a.discography||[]).map((_,di) => ({
+      year:  document.querySelector(`[data-ar-dy-${i}-y="${di}"]`)?.value   || '',
+      title: document.querySelector(`[data-ar-dy-${i}-t="${di}"]`)?.value   || '',
+      type:  document.querySelector(`[data-ar-dy-${i}-tp="${di}"]`)?.value  || '',
+      url:   document.querySelector(`[data-ar-dy-${i}-url="${di}"]`)?.value || '',
+    })).filter((_,di) => document.querySelector(`[data-ar-dy-${i}-y="${di}"]`)),
+  })).filter((_,i) => document.querySelector(`[data-ar-abbr="${i}"]`));
+}
+function addArtist() {
+  collectArtists();
+  DATA.artists.push({ abbr:'', name:'', role:'', bg:'', links:[], discography:[] });
+  renderArtists();
+}
+function removeArtist(i) { if (!confirm('Supprimer cet artiste ?')) return; collectArtists(); DATA.artists.splice(i,1); renderArtists(); }
+function addArtistLink(i) { collectArtists(); DATA.artists[i].links.push({label:'',url:''}); renderArtists(); }
+function removeArtistLink(i,li) { collectArtists(); DATA.artists[i].links.splice(li,1); renderArtists(); }
+function addDisc(i) { collectArtists(); DATA.artists[i].discography.push({year:'',title:'',type:'',url:''}); renderArtists(); }
+function removeDisc(i,di) { collectArtists(); DATA.artists[i].discography.splice(di,1); renderArtists(); }
+
+/* ────────────────────────────────────────────
+   MARQUEE
+──────────────────────────────────────────── */
+function renderMarquee() {
+  document.getElementById('marquee-items').innerHTML = (DATA.marquee || []).map((m, i) => `
+    <div class="array-item">
+      <div class="array-item-header">
+        <span class="array-item-num">#${i+1} — ${esc(m.label||'')}</span>
+        <button class="btn btn-danger" onclick="removeMarquee(${i})">Supprimer</button>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Texte</label><input data-mq-l="${i}" value="${esc(m.label)}"></div>
+        <div class="field"><label>URL (optionnelle)</label><input data-mq-u="${i}" value="${esc(m.url||'')}"></div>
+      </div>
+    </div>
+  `).join('');
+}
+function collectMarquee() {
+  DATA.marquee = (DATA.marquee || []).map((_, i) => ({
+    label: document.querySelector(`[data-mq-l="${i}"]`)?.value || '',
+    url:   document.querySelector(`[data-mq-u="${i}"]`)?.value || '',
+  })).filter((_,i) => document.querySelector(`[data-mq-l="${i}"]`));
+}
+function addMarquee() { collectMarquee(); DATA.marquee.push({ label:'', url:'' }); renderMarquee(); }
+function removeMarquee(i) { if (!confirm('Supprimer cet item ?')) return; collectMarquee(); DATA.marquee.splice(i,1); renderMarquee(); }
+
+/* ────────────────────────────────────────────
+   SAVE / LOAD / EXPORT
+──────────────────────────────────────────── */
+function getJSON() {
+  collectAll();
+  DATA._lastModified = new Date().toISOString();
+  return JSON.stringify(DATA, null, 2);
+}
+
+function saveAll() {
+  const json = getJSON();
+  // Try File System Access API (Chrome/Edge) — writes directly to disk
+  if (fileHandle) {
+    fileHandle.createWritable().then(w => {
+      w.write(json); w.close();
+      toast('✅ Sauvegardé dans lsg-data.json');
+      setStatus('Dernière sauvegarde : ' + new Date().toLocaleTimeString('fr-FR'));
+    }).catch(() => fallbackDownload(json));
+  } else {
+    // Fallback: download the file
+    fallbackDownload(json);
+  }
+}
+
+function downloadJSON() {
+  const json = getJSON();
+  fallbackDownload(json);
+}
+
+function fallbackDownload(json) {
+  const a = document.createElement('a');
+  a.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(json);
+  a.download = 'lsg-data.json';
+  a.click();
+  toast('⬇ Téléchargement de lsg-data.json...');
+  setStatus('Exporté — remplace le lsg-data.json dans ton dossier haha/');
+}
+
+async function loadFromFile() {
+  // Use File System Access API if available
+  if (window.showOpenFilePicker) {
+    try {
+      const [handle] = await window.showOpenFilePicker({
+        types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }]
+      });
+      fileHandle = handle;
+      const file = await handle.getFile();
+      const text = await file.text();
+      DATA = JSON.parse(text);
+      SAVED_DATA = JSON.parse(text);
+      renderAll();
+      renderDashboard();
+      toast('✅ ' + file.name + ' chargé !');
+      document.getElementById('dash-file').textContent = file.name + ' — chargé via File System Access API';
+      setStatus('Chargé : ' + file.name);
+    } catch (e) {
+      if (e.name !== 'AbortError') toast('❌ Erreur : ' + e.message);
+    }
+  } else {
+    // Fallback: classic file input
+    const inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = '.json';
+    inp.onchange = async () => {
+      const text = await inp.files[0].text();
+      DATA = JSON.parse(text);
+      SAVED_DATA = JSON.parse(text);
+      renderAll(); renderDashboard();
+      toast('✅ Fichier chargé !');
+    };
+    inp.click();
+  }
+}
+
+function revertChanges() {
+  if (!confirm('Annuler toutes les modifications non sauvegardées ?')) return;
+  DATA = JSON.parse(JSON.stringify(SAVED_DATA));
+  renderAll();
+  toast('↩ Modifications annulées');
+  setStatus('Données par défaut chargées');
+}
+
+function copyJSON() {
+  const json = getJSON();
+  navigator.clipboard.writeText(json).then(() => toast('📋 JSON copié dans le presse-papiers !'));
+}
+
+function updateJSONPreview() {
+  const json = getJSON();
+  document.getElementById('json-preview').textContent = json.slice(0, 3000) + (json.length > 3000 ? '\n…' : '');
+}
+
+/* ────────────────────────────────────────────
+   UTILS
+──────────────────────────────────────────── */
+function esc(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function setVal(id, v) { const el = document.getElementById(id); if (el) el.value = v; }
+function getVal(id) { return document.getElementById(id)?.value || ''; }
+</script>
+
+</body>
+</html>

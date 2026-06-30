@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="LSG — La Sougource. Label indépendant. Paris. Musique, Mode, Events, Média.">
+  <meta name="keywords" content="LSG, La Sougource, DONPESOOOS, Creasy, MAGIC700, LEEVIO, label indépendant, Paris, rap, house">
+  <meta property="og:title" content="LSG — La Sougource">
+  <meta property="og:description" content="Label indépendant. Paris. Musique · Mode · Events · Média.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://linktr.ee/og/image/donpesooos.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LSG — La Sougource">
+  <meta name="theme-color" content="#0C0C0C">
+  <title>LSG — La Sougource</title>
+
+  <style>
+/* ================================================================
+   DESIGN TOKENS
+================================================================ */
+:root {
+  --bg:          #F5F3EE;
+  --bg2:         #ECEAE3;
+  --ink:         #0A0A0A;
+  --ink2:        #3A3835;
+  --ink3:        #7A7773;
+  --gold:        #C4A96D;
+  --gold-dk:     #8B6914;
+  --gold-bg:     rgba(196,169,109,.1);
+  --border:      #D8D4CC;
+  --card:        #FFFFFF;
+  --nav-h:       56px;
+  --pill-h:      52px;
+  --bottom-h:    64px;
+  --radius:      14px;
+  --radius-sm:   8px;
+  --radius-pill: 100px;
+  --tap:         48px;
+  --font:        -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg:     #0C0C0C;
+  --bg2:    #161614;
+  --ink:    #F0EDE6;
+  --ink2:   #B2AFA8;
+  --ink3:   #5A5754;
+  --border: #282520;
+  --card:   #131210;
+  color-scheme: dark;
+}
+
+/* ================================================================
+   RESET & BASE
+================================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; font-size: 16px; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100svh;
+  overflow-x: hidden;
+  transition: background .2s ease, color .2s ease;
+}
+img { display: block; max-width: 100%; height: auto; }
+button { font-family: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* ================================================================
+   TYPOGRAPHY
+================================================================ */
+.eyebrow {
+  font-size: 10px; font-weight: 700; letter-spacing: .3em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.title-hero {
+  font-size: clamp(72px, 20vw, 160px);
+  font-weight: 900; line-height: .88; letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.title-section {
+  font-size: clamp(36px, 8vw, 80px);
+  font-weight: 900; line-height: .92; letter-spacing: -.02em;
+  text-transform: uppercase;
+}
+.title-card {
+  font-size: clamp(18px, 3vw, 28px);
+  font-weight: 900; letter-spacing: -.01em; text-transform: uppercase;
+}
+.gold { color: var(--gold); }
+em { font-style: italic; color: var(--gold); }
+
+/* ================================================================
+   LAYOUT
+================================================================ */
+.container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.section { padding: 64px 20px; max-width: 1100px; margin: 0 auto; }
+.section-wrap { border-top: 1px solid var(--border); }
+
+/* ================================================================
+   NAV PRINCIPALE — sticky 56px
+================================================================ */
+.site-nav {
+  position: sticky; top: 0; z-index: 300;
+  height: var(--nav-h);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 16px;
+  transition: background .2s;
+}
+.nav-logo {
+  font-size: 19px; font-weight: 900; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--ink); flex-shrink: 0;
+}
+.nav-logo .s { color: var(--gold); }
+.nav-search-wrap {
+  flex: 1; min-width: 0;
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 0 14px; height: 36px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.nav-search-wrap:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-bg);
+}
+.nav-search-icon { font-size: 13px; color: var(--ink3); flex-shrink: 0; }
+.nav-search-input {
+  flex: 1; min-width: 0;
+  background: none; border: none; outline: none;
+  font-size: 13px; color: var(--ink);
+}
+.nav-search-input::placeholder { color: var(--ink3); }
+.nav-btn {
+  width: var(--tap); height: var(--tap); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: none; border: none; color: var(--ink3);
+  font-size: 17px; border-radius: 50%;
+  transition: background .15s, color .15s;
+}
+.nav-btn:hover { background: var(--bg2); color: var(--ink); }
+.nav-partner-link {
+  font-size: 9px; font-weight: 700; letter-spacing: .15em;
+  text-transform: uppercase; color: var(--gold);
+  border: 1px solid var(--gold); border-radius: var(--radius-pill);
+  padding: 6px 14px; flex-shrink: 0; white-space: nowrap;
+  transition: background .15s, color .15s;
+  display: none;
+}
+.nav-partner-link:hover { background: var(--gold); color: var(--bg); }
+
+/* ================================================================
+   PILL NAV — ancres de section
+================================================================ */
+.pill-nav-outer {
+  position: sticky; top: var(--nav-h); z-index: 200;
+  background: color-mix(in srgb, var(--bg) 95%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.pill-nav {
+  display: flex; gap: 4px;
+  overflow-x: auto; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 16px; max-width: 1100px; margin: 0 auto;
+}
+.pill-nav::-webkit-scrollbar { display: none; }
+.pill-btn {
+  flex-shrink: 0; border: none;
+  font-size: 10px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink3);
+  background: var(--bg2); border-radius: var(--radius-pill);
+  padding: 8px 16px; white-space: nowrap; min-height: 36px;
+  transition: background .15s, color .15s;
+}
+.pill-btn:hover  { background: var(--border); color: var(--ink); }
+.pill-btn.active { background: var(--ink); color: white; }
+[data-theme="dark"] .pill-btn.active { background: white; color: #0A0A0A; }
+
+/* ================================================================
+   BOTTOM NAV — mobile < 640px
+================================================================ */
+.bottom-nav {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 300;
+  height: var(--bottom-h);
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.bottom-nav-inner { display: flex; height: 100%; align-items: stretch; }
+.bnav-btn {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 3px;
+  background: none; border: none; color: var(--ink3);
+  transition: color .15s; min-height: var(--tap);
+}
+.bnav-btn.active { color: var(--ink); }
+.bnav-icon { font-size: 20px; line-height: 1; }
+.bnav-label { font-size: 8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+
+/* ================================================================
+   SECTION 0 — HERO
+================================================================ */
+#hero {
+  min-height: calc(100svh - var(--nav-h) - var(--pill-h));
+  background: var(--ink); color: white;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 64px 24px 80px;
+  position: relative; overflow: hidden;
+}
+.hero-glow {
+  position: absolute; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(196,169,109,.12) 0%, transparent 65%);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  pointer-events: none; animation: glow-pulse 6s ease-in-out infinite;
+}
+@keyframes glow-pulse {
+  0%,100% { opacity: .6; transform: translate(-50%,-50%) scale(1); }
+  50%      { opacity: 1;  transform: translate(-50%,-50%) scale(1.1); }
+}
+.hero-logo {
+  font-size: clamp(72px, 22vw, 180px); font-weight: 900;
+  letter-spacing: .1em; text-transform: uppercase; line-height: .85;
+  margin-bottom: 24px; position: relative; z-index: 1;
+}
+.hero-logo .s { color: var(--gold); }
+.hero-tagline {
+  font-size: 11px; font-weight: 600; letter-spacing: .4em;
+  text-transform: uppercase; color: rgba(255,255,255,.35);
+  margin-bottom: 48px; position: relative; z-index: 1;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--gold); color: #0A0A0A;
+  font-size: 10px; font-weight: 800; letter-spacing: .25em;
+  text-transform: uppercase; border: none;
+  padding: 16px 32px; border-radius: var(--radius-pill);
+  position: relative; z-index: 1;
+  transition: transform .2s, opacity .2s;
+  min-height: var(--tap);
+}
+.hero-cta:hover { opacity: .88; transform: translateY(-1px); }
+.hero-marquee {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  overflow: hidden; border-top: 1px solid rgba(255,255,255,.06);
+  padding: 14px 0; background: rgba(255,255,255,.025);
+}
+.marquee-track {
+  display: inline-flex; white-space: nowrap;
+  animation: marquee 30s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.mq-item {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 0 18px; font-size: 10px; font-weight: 700;
+  letter-spacing: .25em; text-transform: uppercase;
+  color: rgba(255,255,255,.4); transition: color .15s; flex-shrink: 0;
+}
+.mq-item:hover { color: var(--gold); }
+.mq-dot { color: var(--gold); font-size: 6px; }
+
+/* ================================================================
+   SECTION 1 — ACTUS
+================================================================ */
+.actus-stats {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; margin-bottom: 36px;
+}
+.stat-cell {
+  background: var(--card); padding: 20px 16px; text-align: center;
+}
+.stat-n {
+  font-size: 38px; font-weight: 900; letter-spacing: -.02em;
+  line-height: 1; color: var(--ink); margin-bottom: 5px;
+}
+.stat-l {
+  font-size: 9px; font-weight: 700; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.featured-card {
+  background: var(--ink); color: white;
+  border-radius: var(--radius); overflow: hidden;
+  display: grid; grid-template-columns: 120px 1fr;
+  margin-bottom: 28px;
+}
+.featured-cover {
+  background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+  display: flex; align-items: center; justify-content: center;
+  padding: 12px; font-size: 10px; font-weight: 900;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--gold); text-align: center; line-height: 1.4;
+  border-right: 1px solid rgba(255,255,255,.06);
+}
+.featured-info { padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.featured-badge {
+  display: inline-block; font-size: 8px; font-weight: 800;
+  letter-spacing: .2em; text-transform: uppercase;
+  background: var(--gold); color: var(--ink);
+  padding: 3px 8px; border-radius: 3px; width: fit-content;
+}
+.featured-title { font-size: 17px; font-weight: 900; text-transform: uppercase; letter-spacing: -.01em; line-height: 1.1; }
+.featured-artist { font-size: 11px; color: rgba(255,255,255,.4); }
+.featured-actions { display: flex; gap: 8px; margin-top: auto; flex-wrap: wrap; }
+.btn-sp {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  background: #1DB954; color: white; border: none;
+  padding: 8px 14px; border-radius: var(--radius-pill);
+  min-height: 34px; transition: opacity .15s;
+}
+.btn-sp:hover { opacity: .88; }
+.btn-linktree {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  background: var(--gold); color: var(--ink); border: none;
+  padding: 8px 14px; border-radius: var(--radius-pill);
+  min-height: 34px; transition: opacity .15s;
+}
+.btn-linktree:hover { opacity: .88; }
+.news-feed { display: flex; flex-direction: column; }
+.news-item {
+  display: flex; gap: 14px; padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.news-item:last-child { border-bottom: none; }
+.news-date {
+  font-size: 9px; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--ink3);
+  flex-shrink: 0; min-width: 56px; padding-top: 2px;
+}
+.news-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; line-height: 1.3; }
+.news-text  { font-size: 12px; color: var(--ink2); line-height: 1.6; }
+
+/* ================================================================
+   SECTION 2 — PORTFOLIO
+================================================================ */
+.portfolio-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 10px; margin-top: 32px;
+}
+.portfolio-item {
+  border-radius: var(--radius-sm); overflow: hidden;
+  aspect-ratio: 4/5; position: relative;
+  display: flex; align-items: flex-end; padding: 12px;
+  cursor: pointer; transition: transform .25s;
+}
+.portfolio-item:hover { transform: scale(.97); }
+.portfolio-item:first-child { grid-column: span 2; aspect-ratio: 16/9; }
+.p-placeholder {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: clamp(24px, 8vw, 64px); font-weight: 900;
+  letter-spacing: -.02em; text-transform: uppercase;
+  color: rgba(255,255,255,.07); pointer-events: none;
+}
+.p-meta {
+  position: relative; z-index: 1;
+  background: rgba(0,0,0,.7); backdrop-filter: blur(4px);
+  border-radius: 6px; padding: 6px 10px;
+}
+.p-label { font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: white; }
+.p-sub   { font-size: 9px; color: rgba(255,255,255,.45); margin-top: 1px; }
+
+/* ================================================================
+   SECTION 3 — EVENTS
+================================================================ */
+.event-hero {
+  background: var(--ink); color: white;
+  border-radius: var(--radius); padding: 28px 22px;
+  margin-top: 28px; position: relative; overflow: hidden;
+}
+.event-hero::before {
+  content: ''; position: absolute;
+  top: -80px; right: -80px; width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(196,169,109,.12) 0%, transparent 65%);
+  pointer-events: none;
+}
+.event-badge {
+  display: inline-block; font-size: 8px; font-weight: 800;
+  letter-spacing: .25em; text-transform: uppercase;
+  background: var(--gold); color: var(--ink);
+  padding: 4px 10px; border-radius: 3px; margin-bottom: 12px;
+}
+.event-name { font-size: clamp(30px, 8vw, 60px); font-weight: 900; text-transform: uppercase; letter-spacing: -.02em; line-height: 1; margin-bottom: 8px; }
+.event-loc  { font-size: 12px; color: rgba(255,255,255,.4); margin-bottom: 24px; }
+.countdown-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  border-top: 1px solid rgba(255,255,255,.08); padding-top: 20px;
+}
+.cd-cell { text-align: center; }
+.cd-n { font-size: 28px; font-weight: 900; color: var(--gold); line-height: 1; }
+.cd-l { font-size: 8px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-top: 4px; }
+.events-tl { margin-top: 32px; }
+.tl-item {
+  display: flex; gap: 14px; padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.tl-item:last-child { border-bottom: none; }
+.tl-dot {
+  width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; margin-top: 3px;
+  border: 2px solid var(--border); background: var(--bg2);
+}
+.tl-dot.active { background: var(--gold); border-color: var(--gold); }
+.tl-date  { font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); margin-bottom: 3px; }
+.tl-title { font-size: 14px; font-weight: 800; margin-bottom: 3px; }
+.tl-desc  { font-size: 12px; color: var(--ink2); line-height: 1.6; }
+.photo-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 28px;
+}
+.photo-placeholder {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); aspect-ratio: 4/3;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink3);
+}
+
+/* ================================================================
+   SECTION 4 — SHOP
+================================================================ */
+.shop-coming {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 48px 24px;
+  text-align: center; margin-top: 32px;
+}
+.shop-icon  { font-size: 48px; margin-bottom: 16px; }
+.shop-title { font-size: 22px; font-weight: 900; text-transform: uppercase; letter-spacing: -.01em; margin-bottom: 10px; }
+.shop-sub   { font-size: 13px; color: var(--ink3); line-height: 1.8; }
+.notify-form {
+  display: flex; gap: 8px; max-width: 360px; margin: 24px auto 0;
+  flex-wrap: wrap; justify-content: center;
+}
+.notify-input {
+  flex: 1; min-width: 200px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-pill); padding: 0 16px; height: 44px;
+  font-size: 13px; color: var(--ink); outline: none;
+  transition: border-color .15s;
+}
+.notify-input:focus { border-color: var(--gold); }
+.notify-input::placeholder { color: var(--ink3); }
+.notify-btn {
+  background: var(--gold); color: var(--ink); border: none;
+  border-radius: var(--radius-pill); padding: 0 22px; height: 44px;
+  font-size: 10px; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; white-space: nowrap;
+  transition: opacity .15s;
+}
+.notify-btn:hover { opacity: .88; }
+.shop-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 12px; margin-top: 28px;
+}
+.shop-card {
+  background: var(--ink); border-radius: var(--radius); overflow: hidden;
+  cursor: pointer; transition: transform .2s, box-shadow .2s;
+}
+.shop-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,.25); }
+.shop-img {
+  aspect-ratio: 1; background: #1A1A18;
+  display: flex; align-items: center; justify-content: center;
+  font-size: clamp(28px, 5vw, 48px); font-weight: 900;
+  text-transform: uppercase; color: rgba(255,255,255,.05);
+  letter-spacing: -.02em;
+}
+.shop-body   { padding: 14px; }
+.shop-badge  { font-size: 8px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; background: var(--gold); color: var(--ink); padding: 2px 7px; border-radius: 3px; display: inline-block; margin-bottom: 8px; }
+.shop-name   { font-size: 13px; font-weight: 900; color: white; text-transform: uppercase; margin-bottom: 4px; }
+.shop-price  { font-size: 15px; font-weight: 900; color: white; }
+.shop-price-old { font-size: 11px; color: rgba(255,255,255,.35); text-decoration: line-through; margin-left: 6px; }
+
+/* ================================================================
+   BOTTOM SHEET PRODUIT
+================================================================ */
+.sheet-bg {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,.6); z-index: 500;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.sheet-bg.open { display: block; }
+.product-sheet {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 501;
+  background: var(--card); border-radius: 20px 20px 0 0;
+  padding: 20px 20px calc(40px + env(safe-area-inset-bottom));
+  transform: translateY(100%);
+  transition: transform .32s cubic-bezier(.32,1,.28,1);
+  max-height: 90svh; overflow-y: auto;
+}
+.product-sheet.open { transform: translateY(0); }
+.sheet-handle {
+  width: 40px; height: 4px; border-radius: 2px;
+  background: var(--border); margin: 0 auto 20px;
+}
+.sheet-close-btn {
+  position: absolute; top: 20px; right: 20px;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--bg2); border: none; cursor: pointer;
+  font-size: 16px; color: var(--ink3); display: flex;
+  align-items: center; justify-content: center;
+  transition: background .15s;
+}
+.sheet-close-btn:hover { background: var(--border); }
+
+/* ================================================================
+   SECTION 5 — ARTISTES
+================================================================ */
+.artists-scroll {
+  display: flex; gap: 14px;
+  overflow-x: auto; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  padding: 28px 0 4px; margin: 0 -20px; padding-left: 20px; padding-right: 20px;
+}
+.artists-scroll::-webkit-scrollbar { display: none; }
+.artist-card {
+  flex-shrink: 0; width: 240px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  scroll-snap-align: start;
+  transition: transform .2s, box-shadow .2s;
+}
+.artist-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,.12); }
+[data-theme="dark"] .artist-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,.5); }
+.artist-cover {
+  height: 200px; background: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 52px; font-weight: 900; color: rgba(255,255,255,.05);
+  text-transform: uppercase; letter-spacing: -.02em; position: relative;
+}
+.artist-cover-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--gold); }
+.artist-body   { padding: 16px; }
+.artist-name   { font-size: 17px; font-weight: 900; text-transform: uppercase; letter-spacing: -.01em; margin-bottom: 2px; }
+.artist-role   { font-size: 9px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--ink3); margin-bottom: 12px; }
+.artist-links  { display: flex; gap: 6px; flex-wrap: wrap; }
+.artist-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink3); background: var(--bg2); border: 1px solid var(--border);
+  padding: 5px 10px; border-radius: var(--radius-pill); min-height: 28px;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.artist-link:hover { color: var(--ink); border-color: var(--ink2); background: var(--border); }
+.artist-disco {
+  margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px;
+}
+.artist-disco summary {
+  font-size: 9px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--ink3); cursor: pointer; list-style: none; user-select: none;
+  display: flex; align-items: center; justify-content: space-between; padding: 4px 0;
+}
+.artist-disco summary::-webkit-details-marker { display: none; }
+.artist-disco summary .arrow { font-size: 10px; transition: transform .2s; display: inline-block; }
+.artist-disco[open] summary .arrow { transform: rotate(-180deg); }
+.disco-list { margin-top: 8px; }
+.disco-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 11px;
+}
+.disco-row:last-child { border-bottom: none; }
+.disco-year  { font-size: 9px; font-weight: 700; color: var(--ink3); min-width: 28px; flex-shrink: 0; }
+.disco-title { flex: 1; font-weight: 600; color: var(--ink); }
+.disco-type  { font-size: 9px; color: var(--ink3); flex-shrink: 0; }
+.disco-play  {
+  width: 22px; height: 22px; border-radius: 5px; flex-shrink: 0;
+  background: #1DB954; color: white; display: flex;
+  align-items: center; justify-content: center; font-size: 9px;
+}
+
+/* ================================================================
+   SECTION 6 — LSG
+================================================================ */
+.lsg-manifeste {
+  font-size: 15px; line-height: 1.9; color: var(--ink2);
+  max-width: 580px; margin: 20px 0 48px;
+}
+.lsg-pillars {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-bottom: 48px;
+}
+.pillar {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 22px 18px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.pillar-icon { font-size: 26px; }
+.pillar-name { font-size: 15px; font-weight: 900; text-transform: uppercase; letter-spacing: -.01em; }
+.pillar-desc { font-size: 12px; color: var(--ink2); line-height: 1.7; flex: 1; }
+.pillar-btn  {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold); background: none; border: none; cursor: pointer; padding: 0; width: fit-content;
+  transition: opacity .15s;
+}
+.pillar-btn:hover { opacity: .7; }
+.lsg-socials { display: flex; gap: 10px; flex-wrap: wrap; }
+.social-link {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink); background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius-pill); padding: 0 18px; min-height: var(--tap);
+  transition: background .15s, border-color .15s;
+}
+.social-link:hover { background: var(--border); }
+.social-link.gold-border { border-color: var(--gold); color: var(--gold); }
+.social-link.gold-border:hover { background: var(--gold-bg); }
+
+/* ================================================================
+   FOOTER
+================================================================ */
+.site-footer { border-top: 1px solid var(--border); padding: 40px 20px; }
+.footer-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 20px;
+}
+.footer-logo  { font-size: 20px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; }
+.footer-logo .s { color: var(--gold); }
+.footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.footer-link  { font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); transition: color .15s; }
+.footer-link:hover { color: var(--ink); }
+.footer-copy  { font-size: 10px; color: var(--ink3); margin-top: 4px; }
+
+/* ================================================================
+   NOW PLAYING BAR
+================================================================ */
+#now-playing-bar {
+  display: none; position: fixed; z-index: 190;
+  left: 0; right: 0;
+  height: 44px; background: rgba(10,10,10,.96);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255,255,255,.06);
+  align-items: center; justify-content: center; gap: 10px;
+  font-size: 11px; color: rgba(255,255,255,.45);
+}
+#now-playing-bar.visible { display: flex; }
+.np-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: #1DB954;
+  animation: np-pulse 2s ease-in-out infinite; flex-shrink: 0;
+}
+@keyframes np-pulse { 0%,100% { opacity:1; } 50% { opacity:.3; } }
+.np-text { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.5); }
+
+/* ================================================================
+   SCROLL FADE-IN
+================================================================ */
+.fade-in { opacity: 0; transform: translateY(18px); transition: opacity .4s ease, transform .4s ease; }
+.fade-in.visible { opacity: 1; transform: none; }
+.fade-in.delay-1 { transition-delay: .1s; }
+.fade-in.delay-2 { transition-delay: .2s; }
+.fade-in.delay-3 { transition-delay: .3s; }
+
+/* ================================================================
+   MODE PARTENAIRE — overlay plein écran
+================================================================ */
+.partner-overlay {
+  display: none; position: fixed; inset: 0; z-index: 800;
+  background: var(--bg); overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  transform: translateX(100%);
+  transition: transform .35s cubic-bezier(.32,1,.28,1);
+}
+.partner-overlay.open { display: block; }
+.partner-overlay.slide-in { transform: translateX(0); }
+
+.po-nav {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px; height: var(--nav-h);
+}
+.po-nav-logo { font-size: 15px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; }
+.po-nav-logo .s { color: var(--gold); }
+.po-nav-badge {
+  font-size: 8px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
+  background: var(--gold); color: var(--ink); padding: 4px 10px; border-radius: 3px;
+}
+.po-close {
+  width: var(--tap); height: var(--tap); border: none; background: none;
+  font-size: 22px; color: var(--ink3); cursor: pointer; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s;
+}
+.po-close:hover { background: var(--bg2); }
+
+.po-body { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+.po-hero {
+  background: var(--ink); color: white;
+  border-radius: var(--radius); padding: 36px 28px;
+  margin-bottom: 32px; position: relative; overflow: hidden;
+}
+.po-hero::before {
+  content: ''; position: absolute; top: -60px; right: -60px;
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(196,169,109,.14) 0%, transparent 65%);
+  pointer-events: none;
+}
+.po-hero-logo { font-size: clamp(48px, 10vw, 80px); font-weight: 900; letter-spacing: .1em; text-transform: uppercase; line-height: .9; margin-bottom: 16px; }
+.po-hero-logo .s { color: var(--gold); }
+.po-hero-sub { font-size: 13px; color: rgba(255,255,255,.4); letter-spacing: .3em; text-transform: uppercase; margin-bottom: 28px; }
+.po-hero-pitch { font-size: 15px; color: rgba(255,255,255,.7); line-height: 1.8; max-width: 480px; }
+
+.po-stats {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; margin-bottom: 32px;
+}
+.po-stat { background: var(--card); padding: 20px 16px; text-align: center; }
+.po-stat-n { font-size: 36px; font-weight: 900; letter-spacing: -.02em; line-height: 1; margin-bottom: 4px; }
+.po-stat-l { font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--ink3); }
+
+.po-section-title {
+  font-size: 11px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--ink3); margin-bottom: 16px; padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.po-offers {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 32px;
+}
+.po-offer {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px 16px;
+}
+.po-offer-icon { font-size: 22px; margin-bottom: 10px; }
+.po-offer-name { font-size: 13px; font-weight: 900; text-transform: uppercase; margin-bottom: 6px; }
+.po-offer-desc { font-size: 11px; color: var(--ink2); line-height: 1.6; }
+.po-offer-price { font-size: 10px; font-weight: 700; color: var(--gold); margin-top: 10px; letter-spacing: .08em; }
+
+.po-artists {
+  display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px;
+}
+.po-artist-pill {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-pill); padding: 8px 16px;
+}
+.po-artist-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+.po-artist-name { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.po-artist-sp { font-size: 10px; color: var(--ink3); }
+
+.po-contact-form { margin-bottom: 32px; }
+.po-field { margin-bottom: 14px; }
+.po-label { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); margin-bottom: 6px; display: block; }
+.po-input, .po-textarea, .po-select {
+  width: 100%; background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 12px 14px;
+  font-size: 14px; color: var(--ink); outline: none; font-family: var(--font);
+  transition: border-color .15s, box-shadow .15s;
+}
+.po-input:focus, .po-textarea:focus, .po-select:focus {
+  border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-bg);
+}
+.po-input::placeholder, .po-textarea::placeholder { color: var(--ink3); }
+.po-textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
+.po-select { -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A7773' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+.po-submit {
+  width: 100%; height: 54px; background: var(--gold); color: var(--ink);
+  border: none; border-radius: var(--radius-pill);
+  font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase;
+  cursor: pointer; transition: opacity .15s;
+}
+.po-submit:hover { opacity: .88; }
+
+.po-footer-note { font-size: 11px; color: var(--ink3); text-align: center; line-height: 1.7; }
+
+@media (min-width: 640px) {
+  .po-stats { grid-template-columns: repeat(4, 1fr); }
+  .po-stat-n { font-size: 40px; }
+  .po-offers { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .po-offers { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ================================================================
+   TOAST
+================================================================ */
+.toast {
+  position: fixed; bottom: calc(var(--bottom-h) + 16px); left: 50%; z-index: 600;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink); color: white;
+  font-size: 12px; font-weight: 600; padding: 10px 20px;
+  border-radius: var(--radius-pill); white-space: nowrap;
+  opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ================================================================
+   BREAKPOINTS — TABLET 640px
+================================================================ */
+@media (min-width: 640px) {
+  .section { padding: 80px 40px; }
+  .actus-stats { grid-template-columns: repeat(4, 1fr); }
+  .stat-n { font-size: 42px; }
+  .featured-card { grid-template-columns: 160px 1fr; }
+  .portfolio-grid { grid-template-columns: repeat(3, 1fr); }
+  .portfolio-item:first-child { grid-column: span 2; }
+  .photo-grid { grid-template-columns: repeat(3, 1fr); }
+  .shop-grid { grid-template-columns: repeat(3, 1fr); }
+  .lsg-pillars { grid-template-columns: repeat(4, 1fr); }
+  .nav-partner-link { display: inline-flex; }
+  .artists-scroll { margin: 0; padding: 28px 0; overflow-x: visible; display: grid; grid-template-columns: repeat(2, 1fr); }
+  .artist-card { width: auto; }
+}
+
+/* ================================================================
+   BREAKPOINTS — DESKTOP 1024px
+================================================================ */
+@media (min-width: 1024px) {
+  .section { padding: 100px 60px; }
+  .featured-card { grid-template-columns: 200px 1fr; }
+  .featured-title { font-size: 20px; }
+  .portfolio-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .portfolio-item:first-child { grid-column: span 2; aspect-ratio: 4/3; }
+  .photo-grid { grid-template-columns: repeat(4, 1fr); }
+  .shop-grid { grid-template-columns: repeat(4, 1fr); }
+  .artists-scroll { grid-template-columns: repeat(4, 1fr); }
+  .lsg-manifeste { font-size: 16px; }
+}
+
+/* ================================================================
+   MOBILE < 640px — BOTTOM NAV ON
+================================================================ */
+@media (max-width: 639px) {
+  .bottom-nav { display: block; }
+  body { padding-bottom: var(--bottom-h); }
+  #now-playing-bar { bottom: var(--bottom-h); }
+}
+
+/* ================================================================
+   TINY MOBILE — 390px
+================================================================ */
+@media (max-width: 390px) {
+  .hero-logo { font-size: 68px; }
+  .featured-card { grid-template-columns: 96px 1fr; }
+  .featured-title { font-size: 14px; }
+  .featured-cover { font-size: 9px; }
+}
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAV PRINCIPALE
+============================================================ -->
+<nav class="site-nav" role="navigation" aria-label="Navigation">
+  <a href="#hero" class="nav-logo" aria-label="LSG accueil">L<span class="s">S</span>G</a>
+  <div class="nav-search-wrap" role="search">
+    <span class="nav-search-icon" aria-hidden="true">🔍</span>
+    <input type="search" class="nav-search-input" id="nav-search"
+           placeholder="Rechercher…" aria-label="Rechercher">
+  </div>
+  <button class="nav-btn" id="theme-btn" data-action="toggle-theme" aria-label="Changer de thème">◐</button>
+  <button class="nav-partner-link" data-action="open-partner">Partenaire</button>
+</nav>
+
+<!-- ============================================================
+     PILL NAV
+============================================================ -->
+<div class="pill-nav-outer" role="navigation" aria-label="Sections">
+  <nav class="pill-nav" id="pill-nav">
+    <button class="pill-btn" data-action="goto" data-target="actus">Actus</button>
+    <button class="pill-btn" data-action="goto" data-target="portfolio">Portfolio</button>
+    <button class="pill-btn" data-action="goto" data-target="events">Events</button>
+    <button class="pill-btn" data-action="goto" data-target="shop">Shop</button>
+    <button class="pill-btn" data-action="goto" data-target="artistes">Artistes</button>
+    <button class="pill-btn" data-action="goto" data-target="lsg">LSG</button>
+  </nav>
+</div>
+
+<!-- ============================================================
+     SECTION 0 — HERO
+============================================================ -->
+<section id="hero" aria-label="Hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <h1 class="hero-logo">L<span class="s">S</span>G</h1>
+  <p class="hero-tagline">Label indépendant. Paris.</p>
+  <button class="hero-cta" data-action="goto" data-target="actus">
+    Actus &nbsp;↓
+  </button>
+  <div class="hero-marquee" aria-hidden="true">
+    <!-- Rempli dynamiquement par renderMarquee() -->
+    <div class="marquee-track" id="marquee-track"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 1 — ACTUS
+============================================================ -->
+<div class="section-wrap">
+<section id="actus" class="section" aria-label="Actus">
+
+  <p class="eyebrow">Dernières nouvelles</p>
+  <h2 class="title-section" style="margin:8px 0 32px;">Actus <em>LSG</em></h2>
+
+  <!-- Stats — remplies par renderStats() -->
+  <div class="actus-stats fade-in" id="actus-stats"></div>
+
+  <!-- Featured release — remplie par renderFeatured() -->
+  <div class="featured-card fade-in delay-1" id="featured-card"></div>
+
+  <!-- News feed — rempli par renderNews() -->
+  <div class="news-feed" id="news-feed"></div>
+
+</section>
+</div>
+
+<!-- ============================================================
+     SECTION 2 — PORTFOLIO
+============================================================ -->
+<div class="section-wrap">
+<section id="portfolio" class="section" aria-label="Portfolio">
+
+  <p class="eyebrow">Créations</p>
+  <h2 class="title-section" style="margin:8px 0 0;">Portfolio <em>LSG</em></h2>
+  <p style="font-size:13px;color:var(--ink3);margin:12px 0 0;line-height:1.7;">
+    Visuels, merch, événements. Photos à venir.
+  </p>
+
+  <!-- Portfolio items — remplis par renderPortfolio() -->
+  <div class="portfolio-grid" id="portfolio-grid"></div>
+
+</section>
+</div>
+
+<!-- ============================================================
+     SECTION 3 — EVENTS
+============================================================ -->
+<div class="section-wrap">
+<section id="events" class="section" aria-label="Événements">
+
+  <p class="eyebrow">Agenda</p>
+  <h2 class="title-section" style="margin:8px 0 0;">Events <em>LSG</em></h2>
+
+  <!-- LSG Party #1 avec countdown -->
+  <div class="event-hero fade-in">
+    <div class="event-badge">En préparation</div>
+    <div class="event-name">LSG Party #1</div>
+    <div class="event-loc">Paris · Date à confirmer</div>
+    <div class="countdown-grid" id="countdown">
+      <div class="cd-cell"><div class="cd-n" id="cd-d">—</div><div class="cd-l">Jours</div></div>
+      <div class="cd-cell"><div class="cd-n" id="cd-h">—</div><div class="cd-l">Heures</div></div>
+      <div class="cd-cell"><div class="cd-n" id="cd-m">—</div><div class="cd-l">Minutes</div></div>
+      <div class="cd-cell"><div class="cd-n" id="cd-s">—</div><div class="cd-l">Secondes</div></div>
+    </div>
+  </div>
+
+  <!-- Timeline — remplie par renderTimeline() -->
+  <div class="events-tl" id="events-tl"></div>
+
+  <!-- Photo grid placeholders -->
+  <div class="photo-grid">
+    <div class="photo-placeholder fade-in">Photo 1</div>
+    <div class="photo-placeholder fade-in delay-1">Photo 2</div>
+    <div class="photo-placeholder fade-in delay-2">Photo 3</div>
+    <div class="photo-placeholder fade-in delay-3">Photo 4</div>
+  </div>
+
+</section>
+</div>
+
+<!-- ============================================================
+     SECTION 4 — SHOP
+============================================================ -->
+<div class="section-wrap">
+<section id="shop" class="section" aria-label="Shop">
+
+  <p class="eyebrow">Merch</p>
+  <h2 class="title-section" style="margin:8px 0 0;">Shop <em>LSG</em></h2>
+
+  <!-- Coming soon -->
+  <div class="shop-coming fade-in">
+    <div class="shop-icon">🧥</div>
+    <div class="shop-title">Prochain drop à venir</div>
+    <div class="shop-sub">
+      La collection LSG arrive bientôt.<br>
+      Luxury Streetwear — Paris.
+    </div>
+    <form class="notify-form" id="notify-form" onsubmit="handleNotify(event)">
+      <input type="email" class="notify-input" placeholder="Ton email pour être notifié…" required aria-label="Email">
+      <button type="submit" class="notify-btn">Notify me</button>
+    </form>
+  </div>
+
+  <!-- Grille produits — remplie par renderShopGrid() (cachée jusqu'au drop) -->
+  <div class="shop-grid" id="shop-grid" style="display:none;"></div>
+
+</section>
+</div>
+
+<!-- ============================================================
+     SECTION 5 — ARTISTES
+============================================================ -->
+<div class="section-wrap">
+<section id="artistes" class="section" aria-label="Artistes">
+
+  <p class="eyebrow">Roster</p>
+  <h2 class="title-section" style="margin:8px 0 0;">Artistes <em>LSG</em></h2>
+
+  <!-- Artist cards — remplies par renderArtists() -->
+  <div class="artists-scroll" id="artists-scroll"></div>
+
+</section>
+</div>
+
+<!-- ============================================================
+     SECTION 6 — LSG
+============================================================ -->
+<div class="section-wrap">
+<section id="lsg" class="section" aria-label="LSG — La Sougource">
+
+  <p class="eyebrow">À propos</p>
+  <h2 class="title-section" style="margin:8px 0 0;">La <em>Sougource</em></h2>
+  <p class="lsg-manifeste">
+    Label indépendant. Collectif. Studio créatif.<br>
+    LSG construit un écosystème culturel complet — de la musique à la mode, des événements au média. Paris × New York.
+  </p>
+
+  <div class="lsg-pillars">
+    <div class="pillar fade-in">
+      <div class="pillar-icon">🎵</div>
+      <div class="pillar-name">Musique</div>
+      <div class="pillar-desc">Rap, House, hybride. 4 artistes, 12+ releases sur toutes les plateformes.</div>
+      <button class="pillar-btn" data-action="goto" data-target="artistes">Voir les artistes →</button>
+    </div>
+    <div class="pillar fade-in delay-1">
+      <div class="pillar-icon">👕</div>
+      <div class="pillar-name">Mode</div>
+      <div class="pillar-desc">Luxury Streetwear. Collections limitées. Drop à venir.</div>
+      <button class="pillar-btn" data-action="goto" data-target="shop">Voir le shop →</button>
+    </div>
+    <div class="pillar fade-in delay-2">
+      <div class="pillar-icon">📅</div>
+      <div class="pillar-name">Events</div>
+      <div class="pillar-desc">DJ sets, expositions, merch, food, communauté. LSG Party #1 en préparation.</div>
+      <button class="pillar-btn" data-action="goto" data-target="events">Voir l'agenda →</button>
+    </div>
+    <div class="pillar fade-in delay-3">
+      <div class="pillar-icon">📱</div>
+      <div class="pillar-name">Média</div>
+      <div class="pillar-desc">Articles, freestyles, interviews, culture underground parisienne.</div>
+      <a href="https://www.instagram.com/lasougource/" target="_blank" rel="noopener" class="pillar-btn">Instagram →</a>
+    </div>
+  </div>
+
+  <div class="lsg-socials">
+    <a href="https://www.instagram.com/lasougource/" target="_blank" rel="noopener" class="social-link">📷 @lasougource</a>
+    <a href="https://www.instagram.com/donpesooos/" target="_blank" rel="noopener" class="social-link">📷 @donpesooos</a>
+    <a href="https://linktr.ee/donpesooos" target="_blank" rel="noopener" class="social-link">🔗 Linktree</a>
+    <button class="social-link gold-border" data-action="open-partner">Mode Partenaire →</button>
+  </div>
+
+</section>
+</div>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-logo">L<span class="s">S</span>G</div>
+    <nav class="footer-links" aria-label="Liens footer">
+      <a href="https://www.instagram.com/lasougource/" target="_blank" rel="noopener" class="footer-link">Instagram</a>
+      <a href="https://www.tiktok.com/@lasougource" target="_blank" rel="noopener" class="footer-link">TikTok</a>
+      <a href="https://linktr.ee/donpesooos" target="_blank" rel="noopener" class="footer-link">Donpesooos</a>
+      <a href="https://linktr.ee/magic700" target="_blank" rel="noopener" class="footer-link">Magic700</a>
+      <a href="https://open.spotify.com/artist/3HqkuQRmkk7YMSB1WFEaJI" target="_blank" rel="noopener" class="footer-link">Creasy</a>
+      <button class="footer-link" data-action="open-partner" style="border:none;background:none;cursor:pointer;font-family:inherit;">Partenaire</button>
+    </nav>
+    <div class="footer-copy">© 2026 LSG — La Sougource. Paris.</div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     BOTTOM NAV
+============================================================ -->
+<nav class="bottom-nav" aria-label="Navigation mobile">
+  <div class="bottom-nav-inner">
+    <button class="bnav-btn" data-action="goto" data-target="actus">
+      <span class="bnav-icon">🏠</span>
+      <span class="bnav-label">Actus</span>
+    </button>
+    <button class="bnav-btn" data-action="goto" data-target="shop">
+      <span class="bnav-icon">👕</span>
+      <span class="bnav-label">Shop</span>
+    </button>
+    <button class="bnav-btn" data-action="goto" data-target="events">
+      <span class="bnav-icon">📅</span>
+      <span class="bnav-label">Events</span>
+    </button>
+    <button class="bnav-btn" data-action="goto" data-target="artistes">
+      <span class="bnav-icon">🎵</span>
+      <span class="bnav-label">Artistes</span>
+    </button>
+    <button class="bnav-btn" data-action="goto" data-target="lsg">
+      <span class="bnav-icon">🌿</span>
+      <span class="bnav-label">LSG</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============================================================
+     OVERLAYS
+============================================================ -->
+<div class="sheet-bg" id="sheet-bg" data-action="close-sheet" role="presentation"></div>
+<div class="product-sheet" id="product-sheet" role="dialog" aria-modal="true" aria-label="Détail produit">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <button class="sheet-close-btn" data-action="close-sheet" aria-label="Fermer">×</button>
+  <div id="sheet-content"></div>
+</div>
+
+<!-- Now playing bar -->
+<div id="now-playing-bar" role="status" aria-live="polite">
+  <div class="np-dot" aria-hidden="true"></div>
+  <span class="np-text" id="np-text">En cours de lecture…</span>
+</div>
+
+<!-- ============================================================
+     MODE PARTENAIRE — Overlay interne
+============================================================ -->
+<div class="partner-overlay" id="partner-overlay" role="dialog" aria-modal="true" aria-label="Mode Partenaire">
+
+  <!-- Nav -->
+  <nav class="po-nav">
+    <div class="po-nav-logo">L<span class="s">S</span>G</div>
+    <span class="po-nav-badge">Mode Partenaire</span>
+    <button class="po-close" data-action="close-partner" aria-label="Fermer">×</button>
+  </nav>
+
+  <div class="po-body">
+
+    <!-- Hero pitch -->
+    <div class="po-hero">
+      <div class="po-hero-logo">L<span class="s">S</span>G</div>
+      <div class="po-hero-sub">La Sougource · Paris</div>
+      <p class="po-hero-pitch">
+        Collectif indépendant fondé à Paris. LSG opère à la croisée de la musique, de la mode, de l'événementiel et du média. Nous construisons un écosystème culturel autour de 4 artistes actifs sur Spotify, Instagram et en live.
+      </p>
+    </div>
+
+    <!-- Stats -->
+    <div class="po-stats" style="margin-bottom:32px;">
+      <div class="po-stat">
+        <div class="po-stat-n">4</div>
+        <div class="po-stat-l">Artistes</div>
+      </div>
+      <div class="po-stat">
+        <div class="po-stat-n">12+</div>
+        <div class="po-stat-l">Releases</div>
+      </div>
+      <div class="po-stat">
+        <div class="po-stat-n">3</div>
+        <div class="po-stat-l">Villes</div>
+      </div>
+      <div class="po-stat">
+        <div class="po-stat-n">2026</div>
+        <div class="po-stat-l">Actif depuis</div>
+      </div>
+    </div>
+
+    <!-- Roster -->
+    <div class="po-section-title">Roster</div>
+    <div class="po-artists" style="margin-bottom:32px;">
+      <div class="po-artist-pill">
+        <div class="po-artist-dot"></div>
+        <div>
+          <div class="po-artist-name">DONPESOOOS</div>
+          <div class="po-artist-sp">Rap · House · Producteur</div>
+        </div>
+      </div>
+      <div class="po-artist-pill">
+        <div class="po-artist-dot"></div>
+        <div>
+          <div class="po-artist-name">Creasy</div>
+          <div class="po-artist-sp">Rap · Co-fondateur</div>
+        </div>
+      </div>
+      <div class="po-artist-pill">
+        <div class="po-artist-dot"></div>
+        <div>
+          <div class="po-artist-name">MAGIC700</div>
+          <div class="po-artist-sp">Beatmaker · Prod</div>
+        </div>
+      </div>
+      <div class="po-artist-pill">
+        <div class="po-artist-dot"></div>
+        <div>
+          <div class="po-artist-name">LEEVIO</div>
+          <div class="po-artist-sp">Rap · Artiste LSG</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Offres partenariat -->
+    <div class="po-section-title">Partenariats disponibles</div>
+    <div class="po-offers" style="margin-bottom:32px;">
+      <div class="po-offer">
+        <div class="po-offer-icon">🎪</div>
+        <div class="po-offer-name">Sponsor Event</div>
+        <div class="po-offer-desc">Brand placement sur LSG Party : affichage, activation, merch co-brandé, présence sur set.</div>
+        <div class="po-offer-price">Sur devis</div>
+      </div>
+      <div class="po-offer">
+        <div class="po-offer-icon">👕</div>
+        <div class="po-offer-name">Collab Merch</div>
+        <div class="po-offer-desc">Drop capsule co-signé LSG × marque partenaire. Design, production, distribution conjointe.</div>
+        <div class="po-offer-price">Sur devis</div>
+      </div>
+      <div class="po-offer">
+        <div class="po-offer-icon">🎵</div>
+        <div class="po-offer-name">Sync / Placement</div>
+        <div class="po-offer-desc">Licensing de tracks LSG pour campagnes, films, reels, publicités. Catalogue disponible.</div>
+        <div class="po-offer-price">Sur devis</div>
+      </div>
+      <div class="po-offer">
+        <div class="po-offer-icon">📱</div>
+        <div class="po-offer-name">Média LSG</div>
+        <div class="po-offer-desc">Intégration dans le contenu LSG : Instagram, TikTok, articles, freestyles, interviews.</div>
+        <div class="po-offer-price">Sur devis</div>
+      </div>
+    </div>
+
+    <!-- Projets récents -->
+    <div class="po-section-title">Projets récents</div>
+    <div style="margin-bottom:32px;">
+      <div style="display:flex;flex-direction:column;gap:0;">
+        <div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);">
+          <div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);min-width:56px;padding-top:2px;flex-shrink:0;">2026</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;margin-bottom:3px;">No Rain No Rainbow — EP DONPESOOOS</div>
+            <div style="font-size:12px;color:var(--ink2);line-height:1.6;">Projet musical disponible sur Spotify, Apple Music, Deezer. Artwork LSG.</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);">
+          <div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);min-width:56px;padding-top:2px;flex-shrink:0;">2025</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;margin-bottom:3px;">THE CLASH — EP DONPESOOOS</div>
+            <div style="font-size:12px;color:var(--ink2);line-height:1.6;">EP multi-genres. Production MAGIC700. Distribution internationale.</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:14px;padding:14px 0;">
+          <div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);min-width:56px;padding-top:2px;flex-shrink:0;">2025</div>
+          <div>
+            <div style="font-size:14px;font-weight:700;margin-bottom:3px;">Drop Merch #1 — Tee LSG Signature</div>
+            <div style="font-size:12px;color:var(--ink2);line-height:1.6;">Collection Luxury Streetwear. Sold out en 72h.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formulaire de contact partenaire -->
+    <div class="po-section-title">Prendre contact</div>
+    <form class="po-contact-form" id="partner-form" onsubmit="handlePartnerForm(event)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="po-field">
+          <label class="po-label" for="po-nom">Nom *</label>
+          <input type="text" class="po-input" id="po-nom" placeholder="Ton nom" required>
+        </div>
+        <div class="po-field">
+          <label class="po-label" for="po-org">Structure</label>
+          <input type="text" class="po-input" id="po-org" placeholder="Marque, label, agence…">
+        </div>
+      </div>
+      <div class="po-field">
+        <label class="po-label" for="po-email">Email *</label>
+        <input type="email" class="po-input" id="po-email" placeholder="ton@email.com" required>
+      </div>
+      <div class="po-field">
+        <label class="po-label" for="po-type">Type de collaboration</label>
+        <select class="po-select" id="po-type">
+          <option value="">Choisir…</option>
+          <option value="event">Sponsor événement</option>
+          <option value="merch">Collab merch</option>
+          <option value="sync">Sync / placement musical</option>
+          <option value="media">Média / content</option>
+          <option value="autre">Autre</option>
+        </select>
+      </div>
+      <div class="po-field">
+        <label class="po-label" for="po-message">Message *</label>
+        <textarea class="po-textarea" id="po-message" placeholder="Décris ton projet, tes objectifs, ton budget indicatif…" required></textarea>
+      </div>
+      <button type="submit" class="po-submit">Envoyer la demande</button>
+    </form>
+
+    <p class="po-footer-note">
+      On répond sous 48h · contact@lasougource.com
+    </p>
+
+  </div><!-- /po-body -->
+</div><!-- /partner-overlay -->
+
+<!-- Toast -->
+<div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+<!-- ============================================================
+     JAVASCRIPT — Zero dépendance externe
+     SECURITY: Pas de clé API dans ce fichier.
+============================================================ -->
+<script>
+'use strict';
+
+/* ══════════════════════════════════════════════════════════════
+   LSG_DATA — SOURCE UNIQUE DE VÉRITÉ
+   Données chargées depuis lsg-data.json au démarrage.
+   Fallback sur les données inline si le JSON n'est pas accessible.
+   Pour modifier le contenu : utiliser lsg-admin.html
+══════════════════════════════════════════════════════════════ */
+let LSG_DATA = {
+
+  /* ── Stats (section Actus) ─────────────────────────────── */
+  stats: [
+    { n: '4',   label: 'Artistes' },
+    { n: '12+', label: 'Releases' },
+  ],
+
+  /* ── Featured release ──────────────────────────────────── */
+  featured: {
+    cover:       'NO RAIN<br>NO<br>RAINBOW',
+    badge:       '',
+    title:       'No Rain No Rainbow',
+    artist:      'DONPESOOOS × LSG',
+    spotifyUrl:  'https://open.spotify.com/album/7eMjwweE56fiuWEwhvWv4B',
+    linktreeUrl: 'https://linktr.ee/donpesooos',
+  },
+
+  /* ── News feed ─────────────────────────────────────────── */
+  news: [
+    {
+      date:  '2026',
+      title: 'no rain no rainbow — Out Now',
+      text:  'Nouveau projet DONPESOOOS disponible sur toutes les plateformes de streaming.',
+    },
+    {
+      date:  '2025',
+      title: 'HENNY - MAGIC700',
+      text:  'Single disponible sur Spotify et toutes les plateformes. ',
+    },
+    {
+      date:  '2024',
+      title: 'LSG Merch — Drop #1',
+      text:  'Première collection LSG — Tee signature.',
+    },
+  ],
+
+  /* ── Portfolio ─────────────────────────────────────────── */
+  portfolio: [
+    { bg: 'linear-gradient(135deg,#0A0A0A,#1C1C1A)', placeholder: 'LSG',   label: 'Identité visuelle',  sub: 'Branding · 2025' },
+    { bg: 'linear-gradient(135deg,#0D1B2A,#1A2E3A)', placeholder: 'NRNR',  label: 'No Rain No Rainbow', sub: 'Artwork · 2026'   },
+    { bg: 'linear-gradient(135deg,#C4A96D,#8B6914)', placeholder: 'MERCH', label: 'Drop #1 — Tee LSG',  sub: 'Merch · 2025', placeholderColor: 'rgba(0,0,0,.08)' },
+  ],
+
+  /* ── Events ────────────────────────────────────────────── */
+  events: {
+    hero: null,
+    timeline: [
+      { date: '2026 — En préparation', title: 'LSG Party #1', desc: 'Paris · DJ sets, expo, merch, food, communauté. Premier événement officiel LSG.', active: true },
+    ],
+  },
+
+  /* ── Products (Shop) ───────────────────────────────────── */
+  products: [
+    {
+      id: 'tee-lsg',
+      label: 'Tee LSG Signature', badge: 'New drop', thumb: 'TEE', price: '€65', priceOld: '',
+      desc:  'Tee 100% coton bio, broderie LSG poitrine gauche. Coupe oversized. Coloris : noir, blanc, beige.',
+      sizes: ['XS','S','M','L','XL','XXL'],
+    },
+  ],
+
+  /* ── Artists ───────────────────────────────────────────── */
+  artists: [
+    {
+      abbr: '',
+      bg:   'linear-gradient(160deg,#0A0A0A 0%,#1A1A14 100%)',
+      name: 'DONPESOOOS',
+      role: 'Rap · House · Producteur',
+      links: [
+        { label: '🔗 Linktree', url: 'https://linktr.ee/donpesooos' },
+        { label: '📷 IG',       url: 'https://www.instagram.com/donpesooos/' },
+        { label: '▶ Spotify',   url: 'https://open.spotify.com/artist/7urxDB9ojLWtBC5c9Q3rre' },
+      ],
+      discography: [
+        { year: '2026', title: 'No Rain No Rainbow', type: 'EP', url: 'https://open.spotify.com/album/7eMjwweE56fiuWEwhvWv4B' },
+        { year: '2025', title: 'THE CLASH',           type: 'EP', url: 'https://open.spotify.com/album/6sxmgulvh1ulicp9Iu8lkb' },
+      ],
+    },
+    {
+      abbr: 'CRY',
+      bg:   'linear-gradient(160deg,#0A1A0A 0%,#1A2A1A 100%)',
+      name: 'Creasy',
+      role: 'Rap · Co-fondateur LSG',
+      links: [
+        { label: '▶ Spotify', url: 'https://open.spotify.com/artist/3HqkuQRmkk7YMSB1WFEaJI' },
+      ],
+      discography: [
+        { year: '2026', title: 'No Rain No Rainbow', type: 'EP', url: 'https://open.spotify.com/album/7eMjwweE56fiuWEwhvWv4B' },
+      ],
+    },
+    {
+      abbr: '700',
+      bg:   'linear-gradient(160deg,#0A0A2A 0%,#14142A 100%)',
+      name: 'MAGIC700',
+      role: 'Production · Beatmaker',
+      links: [
+        { label: '🔗 Linktree', url: 'https://linktr.ee/magic700' },
+        { label: '📷 IG',       url: 'https://www.instagram.com/magic.lsg/' },
+        { label: '▶ Spotify',   url: 'https://open.spotify.com/artist/3sXPxL8GutttyRoF5B70TN' },
+      ],
+      discography: [
+        { year: '2025', title: 'HENNY',    type: 'Single', url: 'https://open.spotify.com/album/7eMjwweE56fiuWEwhvWv4B' },
+        { year: '2025', title: 'SHAKUR',   type: 'Single', url: 'https://open.spotify.com/album/6sxmgulvh1ulicp9Iu8lkb' },
+        { year: '2025', title: 'THE CLASH', type: 'EP',    url: '' },
+      ],
+    },
+    {
+      abbr: 'LVV',
+      bg:   'linear-gradient(160deg,#2A0A0A 0%,#1A0A0A 100%)',
+      name: 'LEEVIO',
+      role: 'Rap · Artiste LSG',
+      links: [
+        { label: '▶ Spotify', url: 'https://open.spotify.com/intl-fr/artist/70M5qMGp2HIocTNaj9ipXN' },
+        { label: '📷 IG',     url: 'https://www.instagram.com/leeviogram/' },
+      ],
+      discography: [
+        { year: '2026', title: 'DROGBA', type: 'Single', url: 'https://open.spotify.com/intl-fr/artist/70M5qMGp2HIocTNaj9ipXN' },
+      ],
+    },
+  ],
+
+  /* ── Shop visibility ──────────────────────────────────── */
+  shopVisible: false, // true = affiche la grille produits, false = coming soon
+
+  /* ── Marquee ───────────────────────────────────────────── */
+  marquee: [
+    { label: 'DONPESOOOS',         url: 'https://linktr.ee/donpesooos' },
+    { label: 'CREASY',             url: 'https://open.spotify.com/artist/3HqkuQRmkk7YMSB1WFEaJI' },
+    { label: 'MAGIC700',           url: 'https://linktr.ee/magic700' },
+    { label: 'LEEVIO',             url: 'https://open.spotify.com/intl-fr/artist/70M5qMGp2HIocTNaj9ipXN' },
+    { label: 'NO RAIN NO RAINBOW', url: 'https://open.spotify.com/album/7eMjwweE56fiuWEwhvWv4B' },
+    { label: 'THE CLASH',          url: 'https://open.spotify.com/album/6sxmgulvh1ulicp9Iu8lkb' },
+    { label: 'PARIS' },
+    { label: 'NEW YORK' },
+  ],
+
+}; /* fin LSG_DATA */
+
+/* ──────────────────────────────────────────────────
+   UTILS
+────────────────────────────────────────────────── */
+const $ = id => document.getElementById(id);
+const $$ = sel => document.querySelectorAll(sel);
+
+/* Échappe les caractères HTML pour éviter les injections */
+function sanitize(str) {
+  if (!str && str !== 0) return '';
+  const d = document.createElement('div');
+  d.textContent = String(str);
+  return d.innerHTML;
+}
+
+function showToast(msg, dur = 2400) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), dur);
+}
+
+/* ──────────────────────────────────────────────────
+   DARK MODE — init immédiat pour éviter le flash
+────────────────────────────────────────────────── */
+(function initTheme() {
+  const stored = localStorage.getItem('lsg-theme');
+  const pref   = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  const theme  = stored || pref;
+  document.documentElement.dataset.theme = theme;
+  updateThemeIcon(theme);
+})();
+
+function updateThemeIcon(theme) {
+  const btn = $('theme-btn');
+  if (btn) btn.textContent = theme === 'dark' ? '☀' : '◐';
+}
+function toggleTheme() {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('lsg-theme', next);
+  updateThemeIcon(next);
+}
+
+/* ──────────────────────────────────────────────────
+   SCROLL TO SECTION
+────────────────────────────────────────────────── */
+function gotoSection(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  const offset = 56 + 52; // nav-h + pill-h
+  const y = target.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top: y, behavior: 'smooth' });
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RENDER FUNCTIONS
+   Chaque fonction lit LSG_DATA et injecte le HTML dans son conteneur.
+   Pour mettre à jour une section : modifier LSG_DATA, pas ces fonctions.
+══════════════════════════════════════════════════════════════ */
+
+function renderStats() {
+  const el = $('actus-stats');
+  if (!el) return;
+  el.innerHTML = LSG_DATA.stats.map(s => `
+    <div class="stat-cell">
+      <div class="stat-n">${sanitize(s.n)}</div>
+      <div class="stat-l">${sanitize(s.label)}</div>
+    </div>
+  `).join('');
+}
+
+function renderFeatured() {
+  const el = $('featured-card');
+  if (!el) return;
+  const f = LSG_DATA.featured;
+  el.innerHTML = `
+    <div class="featured-cover">${f.cover}</div>
+    <div class="featured-info">
+      ${f.badge ? `<span class="featured-badge">${sanitize(f.badge)}</span>` : ''}
+      <div class="featured-title">${sanitize(f.title)}</div>
+      <div class="featured-artist">${sanitize(f.artist)}</div>
+      <div class="featured-actions">
+        <a href="${sanitize(f.spotifyUrl)}" target="_blank" rel="noopener" class="btn-sp">▶ Écouter</a>
+        <a href="${sanitize(f.linktreeUrl)}" target="_blank" rel="noopener" class="btn-linktree">Tous les liens</a>
+      </div>
+    </div>
+  `;
+}
+
+function renderNews() {
+  const el = $('news-feed');
+  if (!el) return;
+  const delays = ['', ' delay-1', ' delay-2', ' delay-3'];
+  el.innerHTML = LSG_DATA.news.map((n, i) => `
+    <div class="news-item fade-in${delays[Math.min(i, 3)]}">
+      <div class="news-date">${sanitize(n.date)}</div>
+      <div>
+        <div class="news-title">${sanitize(n.title)}</div>
+        <div class="news-text">${sanitize(n.text)}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderPortfolio() {
+  const el = $('portfolio-grid');
+  if (!el) return;
+  const delays = ['', ' delay-1', ' delay-2', ' delay-3'];
+  el.innerHTML = LSG_DATA.portfolio.map((p, i) => `
+    <div class="portfolio-item fade-in${delays[Math.min(i, 3)]}" style="background:${p.bg};">
+      <div class="p-placeholder"${p.placeholderColor ? ` style="color:${p.placeholderColor};"` : ''}>${sanitize(p.placeholder)}</div>
+      <div class="p-meta">
+        <div class="p-label">${sanitize(p.label)}</div>
+        <div class="p-sub">${sanitize(p.sub)}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* Gère la visibilité du bloc event-hero + badge selon les données */
+function renderEventHero() {
+  const hero = LSG_DATA.events?.hero;
+  const heroEl = document.querySelector('.event-hero');
+  const cdGrid = $('countdown');
+  if (!heroEl) return;
+  if (hero?.targetDate) {
+    heroEl.style.display = '';
+    if (cdGrid) cdGrid.style.display = '';
+  } else {
+    /* Pas de date confirmée — masquer la grille countdown, garder le bloc */
+    if (cdGrid) cdGrid.style.display = 'none';
+  }
+  /* Mise à jour du badge et du nom si on veut les piloter depuis les données */
+  const activeEvent = LSG_DATA.events?.timeline?.find(t => t.active);
+  if (activeEvent) {
+    const nameEl = heroEl.querySelector('.event-name');
+    const locEl  = heroEl.querySelector('.event-loc');
+    if (nameEl) nameEl.textContent = activeEvent.title;
+    if (locEl)  locEl.textContent  = activeEvent.desc;
+  }
+}
+
+function renderTimeline() {
+  const el = $('events-tl');
+  if (!el) return;
+  const delays = ['', ' delay-1', ' delay-2', ' delay-3'];
+  el.innerHTML = LSG_DATA.events.timeline.map((t, i) => `
+    <div class="tl-item fade-in${delays[Math.min(i, 3)]}">
+      <div class="tl-dot${t.active ? ' active' : ''}"></div>
+      <div>
+        <div class="tl-date">${sanitize(t.date)}</div>
+        <div class="tl-title">${sanitize(t.title)}</div>
+        <div class="tl-desc">${sanitize(t.desc)}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderShopGrid() {
+  const el = $('shop-grid');
+  const comingEl = document.querySelector('.shop-coming');
+  if (!el) return;
+
+  /* products est toujours un tableau depuis lsg-data.json */
+  const products = Array.isArray(LSG_DATA.products)
+    ? LSG_DATA.products
+    : Object.entries(LSG_DATA.products).map(([id, p]) => ({ id, ...p }));
+
+  const visible = LSG_DATA.shopVisible === true;
+
+  if (visible && products.length > 0) {
+    if (comingEl) comingEl.style.display = 'none';
+    el.style.display = '';
+    el.innerHTML = products.map(p => `
+      <div class="shop-card" data-action="open-product" data-id="${sanitize(p.id)}">
+        <div class="shop-img">${sanitize(p.thumb)}</div>
+        <div class="shop-body">
+          ${p.badge ? `<div class="shop-badge">${sanitize(p.badge)}</div>` : ''}
+          <div class="shop-name">${sanitize(p.label)}</div>
+          <div class="shop-price">${sanitize(p.price)}${p.priceOld ? `<span class="shop-price-old">${sanitize(p.priceOld)}</span>` : ''}</div>
+        </div>
+      </div>
+    `).join('');
+  } else {
+    if (comingEl) comingEl.style.display = '';
+    el.style.display = 'none';
+  }
+}
+
+function renderArtists() {
+  const el = $('artists-scroll');
+  if (!el) return;
+  const delays = ['', ' delay-1', ' delay-2', ' delay-3'];
+  el.innerHTML = LSG_DATA.artists.map((a, i) => `
+    <article class="artist-card fade-in${delays[Math.min(i, 3)]}">
+      <div class="artist-cover" style="background:${a.bg};">
+        ${sanitize(a.abbr)}
+        <div class="artist-cover-bar"></div>
+      </div>
+      <div class="artist-body">
+        <div class="artist-name">${sanitize(a.name)}</div>
+        <div class="artist-role">${sanitize(a.role)}</div>
+        <div class="artist-links">
+          ${a.links.map(l => `<a href="${sanitize(l.url)}" target="_blank" rel="noopener" class="artist-link">${sanitize(l.label)}</a>`).join('')}
+        </div>
+        <details class="artist-disco">
+          <summary>Discographie <span class="arrow">▾</span></summary>
+          <div class="disco-list">
+            ${a.discography.map(d => `
+              <div class="disco-row">
+                <span class="disco-year">${sanitize(d.year)}</span>
+                <span class="disco-title">${sanitize(d.title)}</span>
+                <span class="disco-type">${sanitize(d.type)}</span>
+                ${d.url ? `<a href="${sanitize(d.url)}" target="_blank" rel="noopener" class="disco-play">▶</a>` : '<span class="disco-play" style="opacity:.3">▶</span>'}
+              </div>
+            `).join('')}
+          </div>
+        </details>
+      </div>
+    </article>
+  `).join('');
+}
+
+function renderMarquee() {
+  const el = $('marquee-track');
+  if (!el) return;
+  const buildItems = () => LSG_DATA.marquee.map(m =>
+    (m.url
+      ? `<a href="${sanitize(m.url)}" target="_blank" rel="noopener" class="mq-item">${sanitize(m.label)}</a>`
+      : `<span class="mq-item">${sanitize(m.label)}</span>`
+    ) + `<span class="mq-dot" aria-hidden="true">◆</span>`
+  ).join('');
+  el.innerHTML = buildItems() + buildItems();
+}
+
+/* Lance tous les rendus — appelé une seule fois au chargement */
+function renderAll() {
+  renderStats();
+  renderFeatured();
+  renderNews();
+  renderPortfolio();
+  renderEventHero();
+  renderTimeline();
+  renderShopGrid();
+  renderArtists();
+  renderMarquee();
+  /* Observer les .fade-in après injection — doit être ici, pas ailleurs */
+  document.querySelectorAll('.fade-in:not(.observed)').forEach(el => {
+    el.classList.add('observed');
+    fadeObserver.observe(el);
+  });
+  initCountdown();
+}
+
+/* ──────────────────────────────────────────────────
+   BOTTOM SHEET PRODUIT
+────────────────────────────────────────────────── */
+/* Retrouve un produit par id quelle que soit la forme (tableau ou objet) */
+function getProduct(id) {
+  if (Array.isArray(LSG_DATA.products)) return LSG_DATA.products.find(p => p.id === id);
+  return LSG_DATA.products[id];
+}
+
+function openProduct(id) {
+  const p = getProduct(id);
+  if (!p) return;
+  const sheet = $('sheet-content');
+  sheet.innerHTML = `
+    <div style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);margin-bottom:12px;">Détail produit</div>
+    <div style="font-size:20px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:6px;">${sanitize(p.label)}</div>
+    <div style="font-size:22px;font-weight:900;margin-bottom:6px;">${sanitize(p.price)}${p.priceOld ? `<span style="font-size:13px;color:var(--ink3);text-decoration:line-through;margin-left:8px;">${sanitize(p.priceOld)}</span>` : ''}</div>
+    <p style="font-size:13px;color:var(--ink2);line-height:1.7;margin-bottom:20px;">${sanitize(p.desc)}</p>
+    <div style="font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;">Taille</div>
+    <div id="size-picker" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;">
+      ${p.sizes.map(s => `<button data-size="${sanitize(s)}" class="size-btn" style="padding:8px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);font-size:12px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s;">${sanitize(s)}</button>`).join('')}
+    </div>
+    <button id="cart-btn" data-product-id="${sanitize(id)}" style="width:100%;height:52px;background:var(--gold);color:var(--ink);border:none;border-radius:var(--radius-pill);font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;">
+      Ajouter au panier — Stripe
+    </button>
+    <p style="font-size:10px;color:var(--ink3);text-align:center;margin-top:12px;">Paiement sécurisé · Livraison France 3–5 jours</p>
+  `;
+  /* Gestion taille via delegation, pas d'inline onclick */
+  sheet.querySelector('#size-picker').addEventListener('click', e => {
+    const btn = e.target.closest('.size-btn');
+    if (!btn) return;
+    sheet.querySelectorAll('.size-btn').forEach(b => {
+      b.style.background = 'var(--bg2)'; b.style.borderColor = 'var(--border)'; b.style.color = '';
+    });
+    btn.style.background = 'var(--ink)'; btn.style.borderColor = 'var(--ink)'; btn.style.color = 'white';
+    sheet.querySelector('#cart-btn').dataset.size = btn.dataset.size;
+  });
+  sheet.querySelector('#cart-btn').addEventListener('click', function() {
+    const pid  = this.dataset.productId;
+    const size = this.dataset.size;
+    const prod = getProduct(pid);
+    if (!size) { showToast('Choisis une taille d\'abord 👆'); return; }
+    showToast(`${prod?.label} (${size}) — Checkout Stripe bientôt disponible 🔜`);
+  });
+  $('sheet-bg').classList.add('open');
+  $('product-sheet').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeSheet() {
+  $('sheet-bg').classList.remove('open');
+  $('product-sheet').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ──────────────────────────────────────────────────
+   NOTIFY FORM
+────────────────────────────────────────────────── */
+function handleNotify(e) {
+  e.preventDefault();
+  showToast('Inscrit ! Tu seras notifié pour le drop 🔥');
+  e.target.reset();
+}
+
+/* ──────────────────────────────────────────────────
+   COUNTDOWN — activé automatiquement si events.hero.targetDate est défini
+   Pour activer : mettre la date dans lsg-admin.html > Events > Date cible
+────────────────────────────────────────────────── */
+function initCountdown() {
+  const date = LSG_DATA.events?.hero?.targetDate;
+  const cdGrid = $('countdown');
+  if (!date || !cdGrid) return;
+  const TARGET = new Date(date);
+  if (isNaN(TARGET.getTime())) return; // date invalide
+  cdGrid.style.display = '';
+  let timer;
+  function tick() {
+    const diff = TARGET - new Date();
+    if (diff <= 0) {
+      ['cd-d','cd-h','cd-m','cd-s'].forEach(id => $(id).textContent = '0');
+      clearInterval(timer);
+      return;
+    }
+    $('cd-d').textContent = Math.floor(diff / 864e5);
+    $('cd-h').textContent = String(Math.floor((diff % 864e5) / 36e5)).padStart(2,'0');
+    $('cd-m').textContent = String(Math.floor((diff % 36e5) / 6e4)).padStart(2,'0');
+    $('cd-s').textContent = String(Math.floor((diff % 6e4) / 1e3)).padStart(2,'0');
+  }
+  tick();
+  timer = setInterval(tick, 1000);
+}
+
+/* ──────────────────────────────────────────────────
+   SEARCH
+────────────────────────────────────────────────── */
+const SEARCH_MAP = [
+  { kw: ['artiste','donpe','creasy','magic','leevio','musique','music','rap','house'], target: 'artistes' },
+  { kw: ['shop','merch','tee','hoodie','cap','tote','vêtement','vete'],               target: 'shop'     },
+  { kw: ['event','party','expo','concert','dj','agenda'],                             target: 'events'   },
+  { kw: ['portfolio','photo','visuel','image'],                                       target: 'portfolio' },
+  { kw: ['lsg','label','sougource','pilier','média','media'],                         target: 'lsg'      },
+  { kw: ['actu','news','release','drop'],                                             target: 'actus'    },
+];
+let _searchTimer;
+$('nav-search').addEventListener('input', function() {
+  clearTimeout(_searchTimer);
+  const q = this.value.trim().toLowerCase();
+  if (q.length < 2) return;
+  _searchTimer = setTimeout(() => {
+    for (const { kw, target } of SEARCH_MAP) {
+      if (kw.some(k => q.includes(k))) { gotoSection(target); break; }
+    }
+  }, 300);
+});
+
+/* ──────────────────────────────────────────────────
+   MODE PARTENAIRE
+────────────────────────────────────────────────── */
+function openPartner() {
+  const ov = $('partner-overlay');
+  ov.classList.add('open');
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => ov.classList.add('slide-in'));
+  });
+  document.body.style.overflow = 'hidden';
+  ov.querySelector('.po-close')?.focus();
+}
+function closePartner() {
+  const ov = $('partner-overlay');
+  ov.classList.remove('slide-in');
+  ov.addEventListener('transitionend', () => {
+    ov.classList.remove('open');
+    document.body.style.overflow = '';
+  }, { once: true });
+}
+function handlePartnerForm(e) {
+  e.preventDefault();
+  const nom   = $('po-nom').value.trim();
+  const email = $('po-email').value.trim();
+  /* TODO : connecter Formspree — ajouter action="https://formspree.io/f/XXXXX" sur le form */
+  e.target.innerHTML = `
+    <div style="text-align:center;padding:40px 20px;">
+      <div style="font-size:40px;margin-bottom:16px;">📩</div>
+      <div style="font-size:18px;font-weight:900;text-transform:uppercase;margin-bottom:10px;">Merci ${sanitize(nom)} !</div>
+      <p style="font-size:13px;color:var(--ink2);line-height:1.7;margin-bottom:20px;">
+        Le formulaire en ligne arrive bientôt.<br>
+        En attendant, contacte-nous directement :
+      </p>
+      <a href="mailto:contact@lasougource.com" style="display:inline-block;padding:12px 24px;background:var(--gold);color:var(--ink);border-radius:24px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;">
+        contact@lasougource.com
+      </a>
+    </div>
+  `;
+}
+
+/* ──────────────────────────────────────────────────
+   ACTIONS — 1 seul listener global (data-action pattern)
+────────────────────────────────────────────────── */
+const ACTIONS = {
+  'toggle-theme':  () => toggleTheme(),
+  'goto':          btn => gotoSection(btn.dataset.target),
+  'open-product':  btn => openProduct(btn.dataset.id),
+  'close-sheet':   () => closeSheet(),
+  'open-partner':  () => openPartner(),
+  'close-partner': () => closePartner(),
+};
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const act = el.dataset.action;
+  if (ACTIONS[act]) ACTIONS[act](el);
+}, { passive: true });
+
+/* ──────────────────────────────────────────────────
+   RENDU INITIAL — charge lsg-data.json, fallback inline
+────────────────────────────────────────────────── */
+(async function initData() {
+  try {
+    const res = await fetch('lsg-data.json');
+    if (!res.ok) throw new Error('not found');
+    const json = await res.json();
+    // Merge: remplace chaque clé présente dans le JSON externe
+    Object.assign(LSG_DATA, json);
+    // products : le JSON externe utilise un tableau, la vitrine attend un objet { id: {...} }
+    if (Array.isArray(json.products)) {
+      LSG_DATA.products = {};
+      json.products.forEach(p => {
+        const { id, ...rest } = p;
+        LSG_DATA.products[id] = rest;
+      });
+    }
+    // events.hero : active le countdown si une targetDate est définie
+    if (json.events?.hero?.targetDate) {
+      LSG_DATA.events.hero = { targetDate: json.events.hero.targetDate };
+    }
+  } catch {
+    // Fallback silencieux sur les données inline — vitrine fonctionne hors-ligne
+  }
+  renderAll();
+})();
+
+/* ──────────────────────────────────────────────────
+   INTERSECTION OBSERVER — pill + bottom nav active
+────────────────────────────────────────────────── */
+const SECTION_IDS = ['actus','portfolio','events','shop','artistes','lsg'];
+const pillBtns = $$('.pill-btn');
+const bnavBtns = $$('.bnav-btn');
+
+const navObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const id = entry.target.id;
+    pillBtns.forEach(b => b.classList.toggle('active', b.dataset.target === id));
+    bnavBtns.forEach(b => b.classList.toggle('active', b.dataset.target === id));
+  });
+}, { rootMargin: '-108px 0px -50% 0px', threshold: 0 });
+
+SECTION_IDS.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) navObserver.observe(el);
+});
+
+/* ──────────────────────────────────────────────────
+   FADE IN AU SCROLL — observe tous les .fade-in (statiques + rendus)
+────────────────────────────────────────────────── */
+const fadeObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      fadeObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.06 });
+
+/* Les .fade-in statiques du HTML (non-rendus dynamiquement) */
+document.querySelectorAll('.fade-in:not(.observed)').forEach(el => {
+  el.classList.add('observed');
+  fadeObserver.observe(el);
+});
+
+/* ──────────────────────────────────────────────────
+   KEYBOARD — fermer sheet avec Escape
+────────────────────────────────────────────────── */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeSheet();
+    closePartner();
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+{
+  "stats": [
+    {
+      "n": "4",
+      "label": "Artistes"
+    },
+    {
+      "n": "12+",
+      "label": "Releases"
+    }
+  ],
+  "featured": {
+    "cover": "NO RAIN<br>NO<br>RAINBOW",
+    "badge": "",
+    "title": "No Rain No Rainbow",
+    "artist": "DONPESOOOS × LSG",
+    "spotifyUrl": "https://open.spotify.com/album/7eMjwweE56fiuWEwhvWv4B",
+    "linktreeUrl": "https://linktr.ee/donpesooos"
+  },
+  "news": [
+    {
+      "date": "2026",
+      "title": "no rain no rainbow — Out Now",
+      "text": "Nouveau projet DONPESOOOS disponible sur toutes les plateformes de streaming."
+    },
+    {
+      "date": "2025",
+      "title": "HENNY - MAGIC700",
+      "text": "Single disponible sur Spotify et toutes les plateformes. "
+    },
+    {
+      "date": "2024",
+      "title": "LSG Merch — Drop #1",
+      "text": "Première collection LSG — Tee signature."
+    }
+  ],
+  "portfolio": [
+    {
+      "label": "Identité visuelle",
+      "sub": "Branding · 2025",
+      "placeholder": "LSG",
+      "bg": "linear-gradient(135deg,#0A0A0A,#1C1C1A)"
+    },
+    {
+      "label": "No Rain No Rainbow",
+      "sub": "Artwork · 2026",
+      "placeholder": "NRNR",
+      "bg": "linear-gradient(135deg,#0D1B2A,#1A2E3A)"
+    },
+    {
+      "label": "Drop #1 — Tee LSG",
+      "sub": "Merch · 2025",
+      "placeholder": "MERCH",
+      "bg": "linear-gradient(135deg,#C4A96D,#8B6914)",
+      "placeholderColor": "rgba(0,0,0,.08)"
+    }
+  ],
+  "events": {
+    "hero": null,
+    "timeline": [
+      {
+        "date": "2026 — En préparation",
+        "title": "LSG Party #1",
+        "desc": "Paris · DJ sets, expo, merch, food, communauté. Premier événement officiel LSG.",
+        "active": true
+      }
+    ]
+  },
+  "shopVisible": false,
+  "products": [
+    {
+      "id": "tee-lsg",
+      "label": "Tee LSG Signature",
+      "price": "€65",
+      "priceOld": "",
+      "badge": "New drop",
+      "thumb": "TEE",
+      "desc": "Tee 100% coton bio, broderie LSG poitrine gauche. Coupe oversized. Coloris : noir, blanc, beige.",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ]
+    }
+  ],
+  "artists": [
+    {
+      "abbr": "",
+      "name": "DONPESOOOS",
+      "role": "Rap · House · Producteur",
+      "bg": "linear-gradient(160deg,#0A0A0A 0%,#1A1A14 100%)",
+      "links": [
+        {
+          "label": "🔗 Linktree",
+          "url": "https://linktr.ee/donpesooos"
+        },
+        {
+          "label": "📷 IG",
+          "url": "https://www.instagram.com/donpesooos/"
+        },
+        {
+          "label": "▶ Spotify",
+          "url": "https://open.spotify.com/artist/7urxDB9ojLWtBC5c9Q3rre"
+        }
+      ],
+      "discography": [
+        {
+          "year": "2026",
+          "title": "No Rain No Rainbow",
+          "type": "EP",
+          "url": "https://open.spotify.com/album/7eMjwweE56fiuWEwhvWv4B"
+        },
+        {
+          "year": "2025",
+          "title": "THE CLASH",
+          "type": "EP",
+          "url": "https://open.spotify.com/album/6sxmgulvh1ulicp9Iu8lkb"
+        }
+      ]
+    },
+    {
+      "abbr": "CRY",
+      "name": "Creasy",
+      "role": "Rap · Co-fondateur LSG",
+      "bg": "linear-gradient(160deg,#0A1A0A 0%,#1A2A1A 100%)",
+      "links": [
+        {
+          "label": "▶ Spotify",
+          "url": "https://open.spotify.com/artist/3HqkuQRmkk7YMSB1WFEaJI"
+        }
+      ],
+      "discography": [
+        {
+          "year": "2026",
+          "title": "No Rain No Rainbow",
+          "type": "EP",
+          "url": "https://open.spotify.com/album/7eMjwweE56fiuWEwhvWv4B"
+        }
+      ]
+    },
+    {
+      "abbr": "700",
+      "name": "MAGIC700",
+      "role": "Production · Beatmaker",
+      "bg": "linear-gradient(160deg,#0A0A2A 0%,#14142A 100%)",
+      "links": [
+        {
+          "label": "🔗 Linktree",
+          "url": "https://linktr.ee/magic700"
+        },
+        {
+          "label": "📷 IG",
+          "url": "https://www.instagram.com/magic.lsg/"
+        },
+        {
+          "label": "▶ Spotify",
+          "url": "https://open.spotify.com/artist/3sXPxL8GutttyRoF5B70TN"
+        }
+      ],
+      "discography": [
+        {
+          "year": "2025",
+          "title": "HENNY",
+          "type": "Single",
+          "url": "https://open.spotify.com/album/7eMjwweE56fiuWEwhvWv4B"
+        },
+        {
+          "year": "2025",
+          "title": "SHAKUR",
+          "type": "Single",
+          "url": "https://open.spotify.com/album/6sxmgulvh1ulicp9Iu8lkb"
+        },
+        {
+          "year": "2025",
+          "title": "THE CLASH ",
+          "type": "EP",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "abbr": "LVV",
+      "name": "LEEVIO",
+      "role": "Rap · Artiste LSG",
+      "bg": "linear-gradient(160deg,#2A0A0A 0%,#1A0A0A 100%)",
+      "links": [
+        {
+          "label": "▶ Spotify",
+          "url": "https://open.spotify.com/intl-fr/artist/70M5qMGp2HIocTNaj9ipXN"
+        },
+        {
+          "label": "📷 IG",
+          "url": "https://www.instagram.com/leeviogram/"
+        }
+      ],
+      "discography": [
+        {
+          "year": "2026",
+          "title": "DROGBA",
+          "type": "Single",
+          "url": "https://open.spotify.com/intl-fr/artist/70M5qMGp2HIocTNaj9ipXN"
+        }
+      ]
+    }
+  ],
+  "marquee": [
+    {
+      "label": "DONPESOOOS",
+      "url": "https://linktr.ee/donpesooos"
+    },
+    {
+      "label": "CREASY",
+      "url": "https://open.spotify.com/artist/3HqkuQRmkk7YMSB1WFEaJI"
+    },
+    {
+      "label": "MAGIC700",
+      "url": "https://linktr.ee/magic700"
+    },
+    {
+      "label": "LEEVIO",
+      "url": "https://open.spotify.com/intl-fr/artist/70M5qMGp2HIocTNaj9ipXN"
+    },
+    {
+      "label": "NO RAIN NO RAINBOW",
+      "url": "https://open.spotify.com/album/7eMjwweE56fiuWEwhvWv4B"
+    },
+    {
+      "label": "THE CLASH",
+      "url": "https://open.spotify.com/album/6sxmgulvh1ulicp9Iu8lkb"
+    },
+    {
+      "label": "PARIS",
+      "url": ""
+    },
+    {
+      "label": "NEW YORK",
+      "url": ""
+    }
+  ]
+}
